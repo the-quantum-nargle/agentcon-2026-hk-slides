@@ -209,74 +209,44 @@
   </div>
 </section>
 
-<!-- SLIDE 4: THE LITELLM ATTACK - WHAT HAPPENED -->
-<section class="problem-slide" data-auto-animate>
-  <h2 data-id="title">🚨 2 Weeks Ago...</h2>
+<!-- SLIDE 4: THE LITELLM ATTACK (merged) -->
+<section class="problem-slide">
+  <h2>🚨 3 Weeks Ago...</h2>
 
-  <p style="margin-bottom: 24px">
+  <p style="margin-bottom: 16px">
     <strong>LiteLLM</strong> — the most popular LLM gateway proxy
     <span style="font-size: 0.8em; color: #aaa">(</span><span class="stat" style="font-size: 1.4em">95M</span>
     <span style="font-size: 0.8em; color: #aaa"> downloads/month)</span>
   </p>
 
-  <div style="text-align: left; max-width: 720px; margin: 0 auto; font-size: 0.85em; line-height: 2.2">
-    <p class="fragment" style="color: #ccc">
-      <span style="color: #f96; font-weight: bold">1.</span>
-      Attackers compromised a CI dependency and <strong style="color: #f96">stole LiteLLM's PyPI token</strong>
-    </p>
-    <p class="fragment" style="color: #ccc">
-      <span style="color: var(--accent); font-weight: bold">2.</span>
-      Published <strong style="color: var(--accent)">two backdoored versions</strong> — v1.82.7 &amp; v1.82.8
-    </p>
-    <p class="fragment" style="color: #ccc">
-      <span style="color: #f66; font-weight: bold">3.</span>
-      <strong style="color: #f66">47,000 installs</strong> before anyone noticed
-    </p>
-    <p class="fragment" style="color: #ccc; margin-top: 12px; padding-top: 12px; border-top: 1px solid #333">
-      <span style="color: #f66">Every one of those machines had its secrets exfiltrated:</span><br>
-      <span style="color: #aaa; font-size: 0.9em">SSH keys · AWS/GCP/Azure creds · K8s secrets ·</span>
-      <strong style="color: var(--accent)"> the LLM API keys it was proxying</strong>
-    </p>
-  </div>
-
-  <aside class="notes">
-    This happened March 24 — literally 2 weeks ago.
-    LiteLLM is what many of you in this room might be using or evaluating.
-    Walk through it step by step:
-    First — attackers compromised Trivy, a security scanner used in CI. Through that, they stole LiteLLM's PyPI publishing token.
-    Second — they published two backdoored versions to PyPI.
-    Third — 47,000 downloads before it was quarantined. Just 3 hours.
-    And here's the kicker — every machine that installed those versions had its secrets stolen.
-    SSH keys, cloud credentials, Kubernetes secrets... and the very LLM API keys that LiteLLM was proxying. The tool meant to protect your AI traffic became the attack vector.
-  </aside>
-</section>
-
-<!-- SLIDE 5: THE LITELLM ATTACK - HOW IT WAS CAUGHT -->
-<section class="problem-slide" data-auto-animate>
-  <h2 data-id="title">🚨 How Was It Caught?</h2>
-  <div style="display: flex; align-items: center; gap: 30px; margin: 20px 0">
-    <div style="flex: 1">
-      <p style="font-size: 1.1em; margin-bottom: 16px">
-        The attacker <strong style="color: var(--accent)">vibe-coded the malware.</strong>
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="flex: 1; font-size: 0.82em; line-height: 2.1">
+      <p class="fragment" style="color: #ccc">
+        <span style="color: #f96; font-weight: bold">1.</span>
+        Attackers compromised a CI dependency &rarr; <strong style="color: #f96">stole LiteLLM's PyPI token</strong>
       </p>
-      <p style="font-size: 0.85em; color: #aaa">
-        It accidentally fork bomb crashed researcher's laptop<br>
-        instead of running silently.
+      <p class="fragment" style="color: #ccc">
+        <span style="color: var(--accent); font-weight: bold">2.</span>
+        Published <strong style="color: var(--accent)">two backdoored versions</strong> &mdash; <strong style="color: #f66">47,000 installs</strong> in 3 hours
+      </p>
+      <p class="fragment" style="color: #ccc">
+        <span style="color: #f66; font-weight: bold">3.</span>
+        Every machine had secrets exfiltrated: SSH keys, cloud creds, <strong style="color: var(--accent)">the LLM API keys it was proxying</strong>
       </p>
     </div>
-    <img src="img/litellm-you-had-one-job.jpg" style="width: 260px; border-radius: 8px; flex-shrink: 0">
+    <img src="img/litellm-you-had-one-job.jpg" class="fragment" style="width: 210px; border-radius: 8px; flex-shrink: 0">
   </div>
 
-  <div class="highlight-box fragment" style="margin-top: 24px">
-    <p style="font-size: 0.85em"><strong style="color: var(--accent)">What if they hadn't been sloppy?</strong></p>
-    <p style="font-size: 0.75em; color: #aaa; margin-top: 4px">Silent exfiltration from every machine running LiteLLM; potentially undetected for much longer.</p>
+  <div class="highlight-box fragment" style="margin-top: 14px">
+    <p style="font-size: 0.85em">How was it caught? <strong style="color: var(--accent)">The attacker vibe-coded the malware</strong> &mdash; it crashed a researcher's laptop instead of running silently.</p>
+    <p style="font-size: 0.75em; color: #aaa; margin-top: 4px">What if they hadn't been sloppy? Silent exfiltration, potentially undetected for weeks.</p>
   </div>
+
   <aside class="notes">
-    So how was it caught? The attacker vibe-coded their own malware.
-    A .pth file that was supposed to run silently instead fork-bombed itself and crashed a researcher's laptop.
-    Then 88 bot accounts flooded the GitHub issue trying to bury the disclosure — 73 accounts, 102 seconds. That's how you know it was coordinated.
-    But think about it — what if the attacker had been more careful? This could have gone undetected for weeks, silently stealing credentials from every machine running LiteLLM.
-    That's the real scary part. We got lucky.
+    LiteLLM — 95M downloads/month. March 24: attackers compromised Trivy (a CI dependency), stole the PyPI token, published two backdoored versions. 47K downloads in 3 hours.
+    Every machine that installed them had secrets stolen — SSH keys, cloud creds, and the very LLM API keys LiteLLM was proxying. The tool meant to protect your AI traffic became the attack vector.
+    The kicker: the attacker vibe-coded their own malware. It fork-bombed a machine instead of running silently. 88 bot accounts tried to bury the disclosure.
+    What if they'd been more careful? We got lucky. Now let me show you why this didn't hurt our team...
   </aside>
 </section>
 
@@ -353,11 +323,24 @@
   </div>
 
   <aside class="notes">
-    This is the pattern we keep seeing.
-    Copilot in 2022 — people had access but didn't know how to use it well. It felt like chaos.
-    Now in 2026 we have much more powerful tools — agents, MCPs, skills — but the adoption problem is identical.
-    The key insight: don't force adoption, make the governed path the easiest path. If the gateway is faster than personal keys, people use it voluntarily.
-    At Bowtie we started with 3 engineers using AI seriously. Within 6 months, 50+ people were on the platform — including CS, Product, and Underwriting.
+    This slide is about the technology adoption curve applied to AI tools at Bowtie.
+
+    The bar breaks down into three groups:
+    - 10% Champions — the early adopters who figured it out themselves. At Bowtie, that was 3 engineers who started using AI seriously.
+    - 60% Majority — willing but waiting. They need it to be easy, safe, and clearly endorsed.
+    - 30% Laggards — skeptical or resistant, won't adopt unless it's the default path.
+
+    The "adoption problem" is: giving people access to AI tools doesn't mean they'll use them well — or at all.
+    This was true with Copilot in 2022 and it's still true in 2026 with agents, MCPs, skills.
+    The tools got more powerful, but the human adoption gap stayed the same.
+
+    The punchline: "Make the safe path the easy path."
+    Don't mandate usage — make the governed gateway easier than personal keys, and champions will pull the majority forward organically.
+
+    This slide is the bridge between "here's the scary security stuff" (LiteLLM attack) and "here's our solution" (4-layer architecture).
+    The message: security alone isn't enough. You also need to solve for adoption by making governance feel frictionless.
+
+    At Bowtie we started with 3 engineers. Within 6 months, 50+ people were on the platform — including CS, Product, and Underwriting.
   </aside>
 </section>
 
@@ -451,23 +434,22 @@
   <p style="color: #aaa">Centralize · Visible · Democratized</p>
 </section>
 
-<!-- SLIDE 11b: THE MISSING PIECE — WHY LAYER 1 WORKS -->
+<!-- SLIDE 11b: WHY DEVELOPERS GET TO VIBE CODE -->
 <section>
-  <h2>🔑 Why This Layer Works</h2>
+  <h2>🔑 Why Developers Get to Vibe Code</h2>
   <div class="quote" style="margin: 16px 0; font-size: 1.15em">
-    Our 4 layers only work because <strong style="color: var(--accent)">we control the network.</strong>
+    Governance at the <strong style="color: var(--accent)">infrastructure layer</strong> means developers don't carry the compliance burden.
   </div>
-  <p style="color: #aaa; margin-bottom: 20px; font-size: 0.85em">Most AI governance talks skip infrastructure. At Bowtie, the AI team also owns IT.</p>
   <div class="two-col">
     <div class="highlight-box">
-      <p style="font-size: 0.85em"><strong>Most AI Teams</strong></p>
-      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs</p>
-      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Blind spot: firewall, MDM, network-level enforcement</p>
+      <p style="font-size: 0.85em"><strong>Without infra governance</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Every developer must remember: right provider, right key, don't paste secrets, check DLP...</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Compliance through training + trust = fragile</p>
     </div>
     <div class="highlight-box">
-      <p style="font-size: 0.85em"><strong>Bowtie's AI + IT Team</strong></p>
-      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs <em>and</em> firewall, MDM, egress rules</p>
-      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Can enforce AI policy at the network layer, not just the app layer</p>
+      <p style="font-size: 0.85em"><strong>With infra governance</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Developers just code. Gateway handles routing, DLP, cost tracking, audit automatically.</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Compliance by design = developers vibe freely</p>
     </div>
   </div>
   <div class="highlight-box fragment" style="margin-top: 16px">
@@ -877,7 +859,7 @@ flowchart LR
         <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">CS triages tickets with product knowledge built in — same auth, same governance</p>
       </div>
       <div class="highlight-box fragment" style="padding: 10px 14px">
-        <p><strong>Notion Writer + Metabase</strong></p>
+        <p><strong>Notion + Metabase</strong></p>
         <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">Product &amp; Underwriting query data and update specs — no code required</p>
       </div>
     </div>
@@ -965,39 +947,6 @@ flowchart LR
   <p style="color: #aaa">"Build Apps, Not Agents"</p>
 </section>
 
-<!-- SLIDE 22a: THE COMPUTING ANALOGY — visual "photograph this" moment -->
-<section class="center">
-  <h2>Build Skills, Not Agents</h2>
-  <div class="three-col" style="font-size: 0.85em; margin-top: 24px">
-    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
-      <p style="font-size: 1.5em; margin-bottom: 8px">🧠</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Models = Processors</p>
-      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em">A few companies build them</p>
-      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude, GPT, Gemini</p>
-    </div>
-    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
-      <p style="font-size: 1.5em; margin-bottom: 8px">⚙️</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Runtimes = OS</p>
-      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em">Standardized interfaces</p>
-      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude Code, Cursor, Copilot</p>
-    </div>
-    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
-      <p style="font-size: 1.5em; margin-bottom: 8px">📱</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Skills = Applications</p>
-      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em"><strong style="color: #fff">Millions build these</strong></p>
-      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Your team's workflows</p>
-    </div>
-  </div>
-  <p style="font-size: 0.85em; color: #aaa; margin-top: 28px">
-    A few companies build processors. <strong style="color: #fff">Millions build applications.</strong>
-  </p>
-  <aside class="notes">
-    Pause here. Let the audience absorb and photograph this.
-    The computing analogy: a few companies build processors (Anthropic, OpenAI, Google), a handful build operating systems (Claude Code, Cursor, Copilot), but millions of teams build applications.
-    That's where the value is — and that's where YOUR team fits in.
-  </aside>
-</section>
-
 <!-- SLIDE 22b: WHY SKILLS > RAW INTELLIGENCE — the argument -->
 <section>
   <h2>Why Skills Beat Raw Intelligence</h2>
@@ -1047,8 +996,8 @@ flowchart LR
       <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">After</p>
       <ol style="padding-left: 18px; margin: 0; line-height: 1.9">
         <li>Engineer asks the AI</li>
-        <li>Skill handles auth + tenant scoping</li>
-        <li>MCP server queries the backend</li>
+        <li>Skill handles the "Where/how to look"</li>
+        <li>MCP servers query the DB, logs and API server</li>
         <li style="color: var(--accent); font-weight: bold">Answer in seconds</li>
       </ol>
       <p style="color: #aaa; font-size: 0.85em; margin-top: 10px">Same permissions, same API — just faster</p>
@@ -1072,7 +1021,7 @@ flowchart LR
     <div style="display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; justify-content: flex-end">
         <div style="background: #2a2a4a; padding: 12px 18px; border-radius: 16px 16px 4px 16px; max-width: 75%; font-size: 0.8em; color: #ccc">
-          I think we should rewrite the whole auth module in Rust
+          I think we should rewrite the whole API server in Rust
         </div>
       </div>
       <div class="fragment" style="display: flex; justify-content: flex-start">
@@ -1082,12 +1031,12 @@ flowchart LR
       </div>
       <div class="fragment" style="display: flex; justify-content: flex-end">
         <div style="background: #2a2a4a; padding: 12px 18px; border-radius: 16px 16px 4px 16px; max-width: 75%; font-size: 0.8em; color: #ccc">
-          Actually wait, maybe Python instead?
+          Actually wait, maybe Svelte instead?
         </div>
       </div>
       <div class="fragment" style="display: flex; justify-content: flex-start">
         <div style="background: var(--accent-dim); border: 1px solid rgba(255,0,104,0.3); padding: 12px 18px; border-radius: 16px 16px 16px 4px; max-width: 80%; font-size: 0.8em; color: #ddd">
-          <strong style="color: var(--accent)">You're absolutely right!</strong> Python is the much better choice here...
+          <strong style="color: var(--accent)">You're absolutely right!</strong> Svelte is the much better choice here...
         </div>
       </div>
     </div>
@@ -1156,7 +1105,7 @@ flowchart LR
   <div class="highlight-box fragment" style="padding: 14px 18px; font-size: 0.8em">
     <p style="color: var(--accent); font-weight: bold; margin-bottom: 6px">The payoff</p>
     <p style="line-height: 1.8; margin: 0; color: #ccc">New hire on day one gets the same AI-guided standards that took senior engineers months to learn.</p>
-    <p style="color: #aaa; font-size: 0.9em; margin-top: 6px"><strong>8 repos</strong> with standardized CLAUDE.md → consistent behavior across the entire org</p>
+    <p style="color: #aaa; font-size: 0.9em; margin-top: 6px"><strong></strong> with standardized CLAUDE.md → consistent behavior across the entire org</p>
   </div>
   <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 14px; text-align: center">
     SOPs that previously lived in someone's head — now version-controlled and enforced by AI.
@@ -1169,31 +1118,42 @@ flowchart LR
   </aside>
 </section>
 
-<!-- SLIDE 24: FROM ONE SKILL TO FIFTY PEOPLE -->
+<!-- SLIDE 24: FROM THREE PIONEERS TO EVERYONE -->
 <section>
-  <h2>From One Skill to Fifty People</h2>
-  <div class="highlight-box fragment" style="font-size: 0.8em; padding: 14px 18px; margin-top: 14px">
-    <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">What we built</p>
-    <p style="line-height: 1.8; margin: 0"><strong>10</strong> MCP servers &middot; <strong>8</strong> repos with standardized CLAUDE.md &middot; <strong>50+</strong> engineers with consistent AI behavior</p>
-    <p style="color: #aaa; font-size: 0.9em; margin-top: 8px">Centralized deployment — tools, context, and SOPs pushed to every repo</p>
+  <h2>From 3 Pioneers to 50+ People</h2>
+  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.8em; margin-top: 14px">
+    <div class="highlight-box fragment" style="padding: 12px 18px; display: flex; align-items: center; gap: 14px">
+      <span style="color: var(--accent); font-weight: bold; min-width: 100px">3 engineers</span>
+      <span style="color: #ccc">Built the first skills &amp; MCP servers. Proved the pattern worked.</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 18px; display: flex; align-items: center; gap: 14px">
+      <span style="color: var(--accent); font-weight: bold; min-width: 100px">Engineering</span>
+      <span style="color: #ccc">Standardized CLAUDE.md across repos. Consistent AI behavior org-wide.</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 18px; display: flex; align-items: center; gap: 14px">
+      <span style="color: var(--accent); font-weight: bold; min-width: 100px">Non-engineers</span>
+      <span style="color: #ccc">CS built ticket triage skills. Product built spec review. Underwriting built risk assessment.</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 18px; display: flex; align-items: center; gap: 14px">
+      <span style="color: var(--accent); font-weight: bold; min-width: 100px">Today</span>
+      <span style="color: #ccc"><strong style="color: #fff">10</strong> MCP servers &middot; <strong style="color: #fff">50+</strong> people &middot; new hires get <strong style="color: #fff">Staff+ quality guidance</strong> on day one</span>
+    </div>
   </div>
-  <div class="highlight-box fragment" style="font-size: 0.8em; padding: 14px 18px">
-    <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">The surprise</p>
-    <p style="line-height: 1.8; margin: 0"><strong style="color: #fff">Non-technical teams</strong> started writing skills too — CS for ticket triage, Product for spec review, Underwriting for risk assessment</p>
-    <p style="color: #aaa; font-size: 0.9em; margin-top: 8px">Just like you don't need to understand CPUs to use apps</p>
-  </div>
-  <div class="fragment" style="font-size: 0.8em; margin-top: 16px; text-align: center">
-    <p style="color: #888">And we're not alone — <strong style="color: #ccc">Stripe, Sentry, Linear</strong> all ship official MCP servers as skill building blocks</p>
-  </div>
-  <p class="fragment" style="font-size: 0.85em; color: #aaa; margin-top: 14px; text-align: center">
-    New hires get <strong style="color: #fff">Staff+ quality guidance</strong> on day one. That's standardization.
+  <p class="fragment" style="font-size: 0.8em; color: #888; margin-top: 16px; text-align: center">
+    And we're not alone — <strong style="color: #ccc">Stripe, Sentry, Linear</strong> all ship official MCP servers as building blocks
   </p>
   <aside class="notes">
-    "We started with one skill. Now we have ten MCP servers across eight repos, all using the same OAuth pattern from Layer 2.
-    The surprise? Non-technical teams started writing skills too. CS built one for ticket triage. Product for spec review. Underwriting for risk assessment.
-    Remember the computing analogy — you don't need to understand CPUs to use apps. Same here.
-    And this isn't just us. Stripe, Sentry, Linear — they're all shipping MCP servers as building blocks.
-    The payoff: a new hire on day one gets the same AI-powered guidance that took our senior engineers months to encode."
+    This wasn't accidental — we laid the groundwork deliberately.
+
+    Phase 1: Three engineers built the first skills and MCP servers. They proved the pattern worked and became the champions who pulled others in.
+
+    Phase 2: We standardized across engineering. Every repo got a CLAUDE.md. Every engineer got the same AI-powered workflow, same OAuth pattern from Layer 2.
+
+    Phase 3: We expanded beyond engineering. CS built a skill for ticket triage. Product built one for spec review. Underwriting for risk assessment. You don't need to be a developer to write a skill — just like you don't need to understand CPUs to use apps.
+
+    Today: 10 MCP servers, 50+ people, and a new hire on day one gets the same AI-guided standards that took senior engineers months to learn.
+
+    This isn't just us either. Stripe, Sentry, Linear — they're all shipping MCP servers as building blocks. The ecosystem is moving this way.
   </aside>
 </section>
 
@@ -1231,6 +1191,9 @@ flowchart LR
       <span style="background: var(--accent); padding: 6px 12px; border-radius: 4px; color: #fff">Autonomous refactoring</span>
     </div>
   </div>
+  <p class="fragment" style="font-size: 0.85em; color: #aaa; margin-top: 16px; text-align: center">
+    Same pattern for your team: <strong style="color: #fff">start narrow, keep humans in the loop, expand scope gradually</strong>
+  </p>
   <aside class="notes">
     GitHub announced April 7, 2026 that Dependabot alerts can be assigned to AI coding agents.
     EdgeBit (acquired by FOSSA) pioneered one-shot AI agents for dependency updates — 190% accuracy increase using static analysis as agent context.
@@ -1270,7 +1233,7 @@ flowchart LR
   </aside>
 </section>
 
-<!-- SLIDE 25d: ZERO TRUST FOR AI -->
+<!-- SLIDE 26: MACHINE AGENTS (merged) -->
 <section>
   <h2>Zero Trust for AI</h2>
   <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">Microsoft, March 19, 2026</p>
@@ -1351,8 +1314,7 @@ flowchart LR
     </div>
     <div class="highlight-box fragment">
       <p style="font-size: 0.9em"><strong>📊 SIEM Triaging</strong></p>
-      <p style="font-size: 0.75em; color: #aaa; margin: 8px 0">24/7 alert investigation</p>
-      <p style="font-size: 0.7em; color: #888">Query threat intel, check similar alerts, suggest action</p>
+      <p style="font-size: 0.75em; color: #aaa; margin: 8px 0">24/7 alert investigation &mdash; query threat intel, suggest action</p>
     </div>
   </div>
   <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
@@ -1366,19 +1328,19 @@ flowchart LR
 <!-- SLIDE 28: KEY TAKEAWAYS -->
 <section>
   <h2>Key Takeaways</h2>
-  <p style="color: #aaa; margin-bottom: 16px">Many "AI issues" were not caused by AI — only amplified.</p>
+  <p style="color: #aaa; margin-bottom: 16px">Many "AI issues" were not caused by AI &mdash; only amplified. The fix was team-wide governance, not restriction.</p>
   <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
     <div class="highlight-box fragment">
-      <strong>Layer 1: LLM Gateway</strong> — Solves <em>shadow IT</em> + visibility of SaaS/vendor usage
+      <strong>Layer 1: LLM Gateway</strong> &mdash; One choke point so every developer gets safe, visible AI access
     </div>
     <div class="highlight-box fragment">
-      <strong>Layer 2: MCP</strong> — Solves <em>desktop vs SaaS</em> management + "do not share accounts" issue
+      <strong>Layer 2: MCP</strong> &mdash; Per-user OAuth means no shared secrets; AI acts as your delegate
     </div>
     <div class="highlight-box fragment">
-      <strong>Layer 3: Skills</strong> — Literally SOPs — often missing in ops teams, only existed via human-to-human coaching
+      <strong>Layer 3: Skills</strong> &mdash; Team SOPs as code; new hires get Staff+ guidance on day one
     </div>
     <div class="highlight-box fragment">
-      <strong>Layer 4: 🦞 Machine Agents</strong> — Standardize and automate ops with AI agents <span class="tag">WIP — Exploring</span>
+      <strong>Layer 4: 🦞 Machine Agents</strong> &mdash; 24/7 ops, same 4-layer governance <span class="tag">WIP</span>
     </div>
   </div>
   <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 20px">
@@ -1470,8 +1432,27 @@ flowchart LR
       tertiaryColor: '#1a1a2e'
     }
   });
-  Reveal.on('ready', () => mermaid.run());
-  Reveal.on('slidechanged', () => mermaid.run());
+  function renderMermaidOnSlide(slide) {
+    const nodes = slide.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    // Reset already-processed diagrams so mermaid re-renders them
+    nodes.forEach(node => {
+      if (node.dataset.processed) {
+        // Restore original source from the rendered SVG's accessible title or stored backup
+        if (node._mermaidSource) {
+          node.textContent = node._mermaidSource;
+          delete node.dataset.processed;
+        }
+      } else {
+        // Store original source before first render
+        node._mermaidSource = node.textContent;
+      }
+    });
+    mermaid.run({ nodes: Array.from(nodes) });
+  }
+
+  Reveal.on('ready', (event) => renderMermaidOnSlide(event.currentSlide));
+  Reveal.on('slidechanged', (event) => renderMermaidOnSlide(event.currentSlide));
 </script>
 </body>
 </html>
