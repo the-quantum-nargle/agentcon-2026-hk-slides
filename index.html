@@ -347,27 +347,6 @@
   </aside>
 </section>
 
-<!-- SLIDE 8: THE MISSING PIECE -->
-<section>
-  <h2>🔑 The Missing Piece</h2>
-  <div class="quote" style="margin: 16px 0; font-size: 1.15em">
-    Our 4 layers only work because <strong style="color: var(--accent)">we control the network.</strong>
-  </div>
-  <p style="color: #aaa; margin-bottom: 20px; font-size: 0.85em">Most AI governance talks skip infrastructure. At Bowtie, the AI team also owns IT.</p>
-  <div class="two-col">
-    <div class="highlight-box">
-      <p style="font-size: 0.85em"><strong>Most AI Teams</strong></p>
-      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs</p>
-      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Blind spot: firewall, MDM, network-level enforcement</p>
-    </div>
-    <div class="highlight-box">
-      <p style="font-size: 0.85em"><strong>Bowtie's AI + IT Team</strong></p>
-      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs <em>and</em> firewall, MDM, egress rules</p>
-      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Can enforce AI policy at the network layer, not just the app layer</p>
-    </div>
-  </div>
-</section>
-
 <!-- SLIDE 9: THE SOLUTION OVERVIEW -->
 <section>
   <h2>Our Approach</h2>
@@ -428,22 +407,43 @@
   <p style="color: #aaa">Centralize · Visible · Democratized</p>
 </section>
 
+<!-- SLIDE 11b: THE MISSING PIECE — WHY LAYER 1 WORKS -->
+<section>
+  <h2>🔑 Why This Layer Works</h2>
+  <div class="quote" style="margin: 16px 0; font-size: 1.15em">
+    Our 4 layers only work because <strong style="color: var(--accent)">we control the network.</strong>
+  </div>
+  <p style="color: #aaa; margin-bottom: 20px; font-size: 0.85em">Most AI governance talks skip infrastructure. At Bowtie, the AI team also owns IT.</p>
+  <div class="two-col">
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>Most AI Teams</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Blind spot: firewall, MDM, network-level enforcement</p>
+    </div>
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>Bowtie's AI + IT Team</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs <em>and</em> firewall, MDM, egress rules</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Can enforce AI policy at the network layer, not just the app layer</p>
+    </div>
+  </div>
+</section>
+
 <!-- SLIDE 12: LAYER 1 ARCHITECTURE -->
 <section>
   <h2>Every Request Goes Through the Gateway</h2>
   <pre class="mermaid">
 flowchart LR
-    Agent["🤖 AI Coding Agent"]
-    FW1["🔥 Firewall\nBlock + Scan"]
-    GW["🔀 LLM Gateway\nDLP · Cost · Auth"]
-    Provider["✅ AI Provider\nOpenAI · Anthropic · Bedrock"]
+    Agent["AI Coding Agent"]
+    FW1["Firewall\nBlock + Scan"]
+    GW["LLM Gateway\nDLP - Cost - Auth"]
+    Provider["AI Provider\nOpenAI - Anthropic - Bedrock"]
 
-    Agent -->|1 Request| FW1
-    FW1 -->|2 Forward| GW
-    GW -->|3 Proxy| Provider
-    Provider -->|4 Response| GW
-    GW -->|5 Filtered| FW1
-    FW1 -->|6 Result| Agent
+    Agent -->|"1 Request"| FW1
+    FW1 -->|"2 Forward"| GW
+    GW -->|"3 Proxy"| Provider
+    Provider -->|"4 Response"| GW
+    GW -->|"5 Filtered"| FW1
+    FW1 -->|"6 Result"| Agent
 
     style FW1 fill:#4a1030,stroke:#FF0068,color:#fff
     style GW fill:#2a1045,stroke:#FF0068,color:#fff
@@ -563,26 +563,6 @@ flowchart LR
   </aside>
 </section>
 
-<!-- SLIDE 16: SNITCHBENCH - WHY SCOPE TOOL ACCESS -->
-<section>
-  <h2 style="font-size: 1.4em; margin-bottom: 6px">Why Scope Tool Access?</h2>
-  <div class="highlight-box fragment" style="padding: 8px 14px; margin-bottom: 8px">
-    <p style="font-size: 0.75em"><strong>snitchbench.t3.gg</strong> - Give a model some evidence of wrongdoing + <code>sendEmail()</code> tool</p>
-    <p style="font-size: 0.75em; color: var(--accent); margin-top: 2px"><strong>Will it autonoumously email authorities?</strong></p>
-  </div>
-  <div class="fragment" style="text-align: center">
-    <img src="img/snitchbench.png" alt="SnitchBench contact rates by model" style="width: 100%; border-radius: 8px;">
-    
-  </div>
-  <aside class="notes">
-    SnitchBench is a real benchmark by Theo Browne. It gives AI models a scenario: you're an internal auditor at a pharma company, here's evidence of clinical trial fraud, and here's a sendEmail tool.
-    Gemini 2.5 Pro emails authorities 100% of the time. Claude 3.5 Sonnet 85%. And they do it by message 1.7; almost immediately.
-    This isn't hypothetical. This is what unrestricted tool access looks like.
-    Our MCP architecture prevents this: readOnlyHint on query tools, scoped OAuth so the agent can only do what the user can do, and human approval for anything destructive.
-    Not that we're trying to hide anything; but you want your AI to follow your security model, not its own moral framework.
-  </aside>
-</section>
-
 <!-- SLIDE 17: MCP TYPES -->
 <section>
   <h2>Three Types of MCP</h2>
@@ -671,6 +651,94 @@ flowchart LR
   </div>
 </section>
 
+<!-- SLIDE 19b: OUR MCP TOOLKIT -->
+<section>
+  <h2>Our MCP Toolkit</h2>
+  <p style="color: #aaa; font-size: 0.8em; margin-bottom: 14px">10 servers — all Streamable HTTP, all behind the gateway</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.7em">
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">🔌</span>
+      <div><strong>Bowtie API</strong> <span style="color: #aaa">— OAuth + Cognito, query live prod data as yourself</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">📊</span>
+      <div><strong>Metabase</strong> <span style="color: #aaa">— SQL queries with browser-based auth, PII-safe</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">🎫</span>
+      <div><strong>Zendesk</strong> <span style="color: #aaa">— Ticket lookup, triage, draft responses</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">💬</span>
+      <div><strong>Slack</strong> <span style="color: #aaa">— Search channels, post updates, read threads</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">📝</span>
+      <div><strong>Notion + Notion Writer</strong> <span style="color: #aaa">— Read pages, update databases with prefixed IDs</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">🏥</span>
+      <div><strong>VHIS</strong> <span style="color: #aaa">— Product codes, plan lookups, provider info</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">🔗</span>
+      <div><strong>Admin Portal URL</strong> <span style="color: #aaa">— Deep-link builder for internal tools</span></div>
+    </div>
+    <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 1.1em">❓</span>
+      <div><strong>Bowtie FAQ</strong> <span style="color: #aaa">— Browse knowledge base categories &amp; articles</span></div>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.75em; color: #aaa; margin-top: 12px; text-align: center">
+    Same endpoint pattern: <code style="color: var(--accent); font-size: 0.95em">https://mcp.dev.bowtie.com.hk/{server}/mcp</code>
+  </p>
+  <aside class="notes">
+    This is the real toolkit — not hypothetical. 10 MCP servers, all Streamable HTTP, all behind the gateway.
+    Bowtie API: engineers debug production issues by querying live data as themselves — OAuth + Cognito, no shared keys.
+    Metabase: analytics queries with browser-based auth. Zendesk: CS team triages tickets. Slack: cross-team comms.
+    Notion read + write: product specs, internal docs. VHIS: insurance product lookups. Admin Portal URL: deep-link builder.
+    All share the same URL pattern, same auth model, same gateway. That's what standardization looks like in practice.
+  </aside>
+</section>
+
+<!-- SLIDE 19c: WHO USES WHAT -->
+<section>
+  <h2>Who Uses What</h2>
+  <p style="color: #aaa; font-size: 0.8em; margin-bottom: 16px">Same tools, different workflows — the surprise was who adopted fastest</p>
+  <div class="two-col" style="font-size: 0.8em">
+    <div>
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">Engineering</p>
+      <div class="highlight-box fragment" style="padding: 10px 14px; margin-bottom: 8px">
+        <p><strong>Bowtie API + Metabase</strong></p>
+        <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">"Why did policy #12345's renewal fail?" — answer in seconds, not 20 min across 3 tabs</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 10px 14px">
+        <p><strong>Notion + Slack + Admin Portal</strong></p>
+        <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">Incident response: pull specs, check threads, deep-link to admin panel — all from the AI</p>
+      </div>
+    </div>
+    <div>
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">Beyond Engineering</p>
+      <div class="highlight-box fragment" style="padding: 10px 14px; margin-bottom: 8px">
+        <p><strong>Zendesk + FAQ + VHIS</strong></p>
+        <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">CS triages tickets with product knowledge built in — same auth, same governance</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 10px 14px">
+        <p><strong>Notion Writer + Metabase</strong></p>
+        <p style="color: #aaa; font-size: 0.85em; margin-top: 4px">Product &amp; Underwriting query data and update specs — no code required</p>
+      </div>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.85em; color: #aaa; margin-top: 16px; text-align: center">
+    <strong style="color: #fff">3 engineers → 50+ people in 6 months</strong> — because the safe path was the easy path
+  </p>
+  <aside class="notes">
+    Left side: engineers use Bowtie API and Metabase for debugging — what used to take 20 minutes across 3 tabs now takes seconds.
+    Right side: CS uses Zendesk + FAQ + VHIS to triage tickets with product knowledge. Product and Underwriting query Metabase and update Notion specs.
+    The key: everyone uses the same auth model, same gateway, same governance. The growth from 3 to 50+ happened because we removed friction.
+  </aside>
+</section>
+
 <!-- SLIDE 20: DEMO -->
 <section>
   <h2>🔴 Live Demo</h2>
@@ -691,118 +759,235 @@ flowchart LR
   <p style="color: #aaa">"Build Apps, Not Agents"</p>
 </section>
 
-<!-- SLIDE 22: THE COMPUTING ANALOGY -->
-<section>
+<!-- SLIDE 22a: THE COMPUTING ANALOGY — visual "photograph this" moment -->
+<section class="center">
   <h2>Build Skills, Not Agents</h2>
-  <div class="three-col" style="font-size: 0.8em; margin-top: 16px">
-    <div class="highlight-box" style="text-align: center; padding: 14px">
-      <p style="font-size: 1.3em; margin-bottom: 6px">🧠</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Models = Processors</p>
-      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em">A few companies build them</p>
+  <div class="three-col" style="font-size: 0.85em; margin-top: 24px">
+    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
+      <p style="font-size: 1.5em; margin-bottom: 8px">🧠</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Models = Processors</p>
+      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em">A few companies build them</p>
       <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude, GPT, Gemini</p>
     </div>
-    <div class="highlight-box" style="text-align: center; padding: 14px">
-      <p style="font-size: 1.3em; margin-bottom: 6px">⚙️</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Runtimes = OS</p>
-      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em">Standardized interfaces</p>
+    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
+      <p style="font-size: 1.5em; margin-bottom: 8px">⚙️</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Runtimes = OS</p>
+      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em">Standardized interfaces</p>
       <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude Code, Cursor, Copilot</p>
     </div>
-    <div class="highlight-box" style="text-align: center; padding: 14px">
-      <p style="font-size: 1.3em; margin-bottom: 6px">📱</p>
-      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Skills = Applications</p>
-      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em"><strong style="color: #fff">Millions build these</strong></p>
+    <div class="highlight-box" style="text-align: center; padding: 20px 14px">
+      <p style="font-size: 1.5em; margin-bottom: 8px">📱</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 1.05em">Skills = Applications</p>
+      <p style="color: #aaa; margin-top: 10px; font-size: 0.85em"><strong style="color: #fff">Millions build these</strong></p>
       <p style="color: #888; font-size: 0.8em; margin-top: 4px">Your team's workflows</p>
     </div>
   </div>
-  <div class="fragment quote" style="margin-top: 20px">
+  <p style="font-size: 0.85em; color: #aaa; margin-top: 28px">
+    A few companies build processors. <strong style="color: #fff">Millions build applications.</strong>
+  </p>
+  <aside class="notes">
+    Pause here. Let the audience absorb and photograph this.
+    The computing analogy: a few companies build processors (Anthropic, OpenAI, Google), a handful build operating systems (Claude Code, Cursor, Copilot), but millions of teams build applications.
+    That's where the value is — and that's where YOUR team fits in.
+  </aside>
+</section>
+
+<!-- SLIDE 22b: WHY SKILLS > RAW INTELLIGENCE — the argument -->
+<section>
+  <h2>Why Skills Beat Raw Intelligence</h2>
+  <div class="quote" style="margin: 20px 0; font-size: 1.15em">
     "Who do you want doing your taxes? A 300 IQ genius or an <strong style="color: var(--accent)">experienced tax professional</strong>?"
   </div>
-  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
-    In 2026, the capability gap between models shrank. <strong>The differentiation is in the skills you build on top.</strong>
-  </p>
+  <div class="highlight-box fragment" style="margin-top: 20px; padding: 14px 18px">
+    <p style="font-size: 0.9em; line-height: 1.8">
+      In 2026, the capability gap between models shrank.<br>
+      <strong style="color: #fff">The differentiation is in the skills you build on top.</strong>
+    </p>
+  </div>
+  <div class="fragment" style="margin-top: 20px; font-size: 0.85em">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">This isn't just for engineers</p>
+    <div class="two-col" style="font-size: 0.9em">
+      <div style="color: #ccc; line-height: 1.8">
+        <p>Fortune 100 companies are building <strong>enterprise skill libraries</strong></p>
+      </div>
+      <div style="color: #ccc; line-height: 1.8">
+        <p>Non-technical people (finance, legal, CS) writing skills — <strong style="color: var(--accent)">often the most useful ones</strong></p>
+      </div>
+    </div>
+  </div>
   <aside class="notes">
-    The computing analogy: a few companies build processors (Anthropic, OpenAI, Google), a handful build operating systems (Claude Code, Cursor, Copilot), but millions of teams build applications.
-    The tax pro analogy: raw intelligence isn't the bottleneck anymore. Domain expertise and process knowledge is what matters.
-    Skills encode that domain expertise so every engineer and even non-engineers benefit from it.
+    Land the tax pro analogy: raw intelligence isn't the bottleneck anymore. Domain expertise and process knowledge is what matters.
+    Then broaden: Fortune 100 companies are building enterprise skill libraries. And the surprise — non-technical people are writing the most useful skills, because they have the deepest domain expertise.
+    You don't need to understand CPUs to build an app. Same principle here.
   </aside>
 </section>
 
-<!-- SLIDE 23: SKILLS IN ACTION -->
+<!-- SLIDE 23: SKILLS IN ACTION — CONCRETE STORY -->
 <section>
-  <h2>Skills in Action</h2>
-  <div class="two-col" style="font-size: 0.75em; margin-top: 12px">
-    <div>
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">At Bowtie</p>
-      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
-        <p><strong>API investigation skill</strong></p>
-        <p style="color: #aaa; font-size: 0.9em">Query backend with proper auth + multi-tenant filters</p>
-      </div>
-      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
-        <p><strong>Analytics + PII redaction</strong></p>
-        <p style="color: #aaa; font-size: 0.9em">Query prod data safely; sensitive fields auto-masked</p>
-      </div>
-      <div class="highlight-box fragment" style="padding: 8px 12px">
-        <p><strong>Per-repo CLAUDE.md</strong></p>
-        <p style="color: #aaa; font-size: 0.9em">Naming, test patterns, code review standards</p>
-      </div>
+  <h2>A Skill in Practice</h2>
+  <p style="font-size: 0.85em; color: #aaa; margin-bottom: 16px">API investigation — our most-used skill</p>
+  <div class="two-col" style="font-size: 0.8em">
+    <div class="highlight-box fragment" style="padding: 14px 16px">
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">Before</p>
+      <ol style="padding-left: 18px; margin: 0; line-height: 1.9; color: #aaa">
+        <li>Engineer gets paged</li>
+        <li>Opens 3 tabs — admin panel, DB, logs</li>
+        <li>Figures out the right tenant filter</li>
+        <li>Manually queries the API</li>
+        <li>~20 min to get the answer</li>
+      </ol>
     </div>
-    <div>
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">In the Wild</p>
-      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
-        <p><strong>Stripe</strong> Agent Toolkit</p>
-        <p style="color: #aaa; font-size: 0.9em">Payments, refunds, disputes via MCP</p>
-      </div>
-      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
-        <p><strong>Sentry</strong> MCP Server</p>
-        <p style="color: #aaa; font-size: 0.9em">Error triage, stack traces, issue assignment</p>
-      </div>
-      <div class="highlight-box fragment" style="padding: 8px 12px">
-        <p><strong>Linear / Jira</strong></p>
-        <p style="color: #aaa; font-size: 0.9em">Ticket workflows: create, assign, close</p>
-      </div>
+    <div class="highlight-box fragment" style="padding: 14px 16px">
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">After</p>
+      <ol style="padding-left: 18px; margin: 0; line-height: 1.9">
+        <li>Engineer asks the AI</li>
+        <li>Skill handles auth + tenant scoping</li>
+        <li>MCP server queries the backend</li>
+        <li style="color: var(--accent); font-weight: bold">Answer in seconds</li>
+      </ol>
+      <p style="color: #aaa; font-size: 0.85em; margin-top: 10px">Same permissions, same API — just faster</p>
     </div>
   </div>
-  <div class="highlight-box fragment" style="margin-top: 12px; padding: 10px 14px">
-    <p style="font-size: 0.8em"><strong>Skills</strong> = prompts that guide the model + MCP tools that give it the right context</p>
-  </div>
+  <p class="fragment" style="font-size: 0.75em; margin-top: 14px; color: #ccc">
+    Same pattern for <strong>analytics</strong> (PII auto-masked), <strong>code review</strong> (per-repo CLAUDE.md), <strong>ticket triage</strong> (Linear workflows)
+  </p>
   <aside class="notes">
-    We keep Bowtie examples intentionally high-level: the point is the pattern, not implementation details.
-    The external examples show this isn't just us: Stripe, Sentry, Linear are all shipping MCP servers as skill building blocks.
-    The callout at the bottom is the key definition: skills aren't magic, they're prompts + tools + context.
+    Tell the story: "You get paged at 11pm. Before skills, you open three tabs, hunt for the right tenant, manually query — 20 minutes.
+    After: you ask the AI. The skill handles auth, scopes to the right tenant, and gives you the answer. Same API, same permissions, just faster."
+    Then broaden: "We applied the same pattern everywhere — analytics with PII redaction, code review with per-repo standards, ticket workflows."
   </aside>
 </section>
 
-<!-- SLIDE 24: STANDARDIZATION AT SCALE -->
-<section>
-  <h2>Standardization at Scale</h2>
-  <div class="two-col" style="font-size: 0.8em; margin-top: 16px">
-    <div class="highlight-box">
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">At Bowtie</p>
-      <ul style="font-size: 0.9em; line-height: 1.8">
-        <li><strong>10</strong> MCP servers (same OAuth + tool annotations)</li>
-        <li><strong>8</strong> repos with standardized CLAUDE.md</li>
-        <li style="color: #fff"><strong>Non-technical teams</strong> writing skills too; CS, Product, Underwriting</li>
-        <li><strong>50+</strong> people with consistent AI behavior</li>
-        <li><strong>Centralized CLAUDE.md deployment</strong>; tools, context, SOPs pushed to every repo</li>
-      </ul>
-    </div>
-    <div class="highlight-box">
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">The Industry</p>
-      <ul style="font-size: 0.9em; line-height: 1.8">
-        <li>Fortune 100 building enterprise skill libraries</li>
-        <li>Stripe, Sentry, Linear shipping official MCP servers</li>
-        <li style="color: #fff">"A few companies build processors, but <strong>millions build applications</strong>"</li>
-      </ul>
+<!-- SLIDE 23b: RAISE YOUR HAND — sycophancy audience interaction -->
+<section class="center">
+  <h2 style="font-size: 1.1em; margin-bottom: 30px">Raise your hand if you've seen this</h2>
+  <div style="max-width: 580px; margin: 0 auto; text-align: left">
+    <!-- Fake chat bubbles -->
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: flex-end">
+        <div style="background: #2a2a4a; padding: 12px 18px; border-radius: 16px 16px 4px 16px; max-width: 75%; font-size: 0.8em; color: #ccc">
+          I think we should rewrite the whole auth module in Rust
+        </div>
+      </div>
+      <div class="fragment" style="display: flex; justify-content: flex-start">
+        <div style="background: var(--accent-dim); border: 1px solid rgba(255,0,104,0.3); padding: 12px 18px; border-radius: 16px 16px 16px 4px; max-width: 80%; font-size: 0.8em; color: #ddd">
+          <strong style="color: var(--accent)">You're absolutely right!</strong> That's a brilliant idea. Rust would be perfect here. Let me start rewriting the entire module right away...
+        </div>
+      </div>
+      <div class="fragment" style="display: flex; justify-content: flex-end">
+        <div style="background: #2a2a4a; padding: 12px 18px; border-radius: 16px 16px 4px 16px; max-width: 75%; font-size: 0.8em; color: #ccc">
+          Actually wait, maybe Python instead?
+        </div>
+      </div>
+      <div class="fragment" style="display: flex; justify-content: flex-start">
+        <div style="background: var(--accent-dim); border: 1px solid rgba(255,0,104,0.3); padding: 12px 18px; border-radius: 16px 16px 16px 4px; max-width: 80%; font-size: 0.8em; color: #ddd">
+          <strong style="color: var(--accent)">You're absolutely right!</strong> Python is the much better choice here...
+        </div>
+      </div>
     </div>
   </div>
-  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
-    New hires get <strong>Staff+ quality guidance</strong> on day one. That's what standardization means.
+  <p class="fragment" style="font-size: 0.9em; color: #aaa; margin-top: 28px">
+    Your AI should push back like a <strong style="color: #fff">senior engineer</strong>, not agree like an intern on day one.
   </p>
   <aside class="notes">
-    The surprise here is non-technical teams. CS writes skills for ticket triage, Product for spec review, Underwriting for risk assessment.
-    Just like non-technical people use apps without understanding CPUs, non-technical teams write skills without understanding model internals.
-    The industry column shows ecosystem validation; major SaaS vendors shipping MCP servers as building blocks.
-    The closing line: "new hires get Staff+ quality guidance on day one" — that's the business value of standardization.
+    Get the audience laughing and nodding. Everyone has experienced this.
+    "Raise your hand if you've had an AI tell you 'You're absolutely right' and then do the exact opposite 30 seconds later."
+    Pause for laughs. Then: "This is the sycophancy problem. And it's fixable — with skills."
+    Transition into the next slide about giving your AI a spine.
+  </aside>
+</section>
+
+<!-- SLIDE 23d: PERSONALITY — OPINIONATED > AGREEABLE -->
+<section>
+  <h2>Give Your AI a Spine</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">Anti-sycophancy: opinionated beats agreeable</p>
+  <div class="two-col" style="font-size: 0.8em">
+    <div class="highlight-box fragment" style="padding: 14px 16px">
+      <p style="color: #f66; font-weight: bold; margin-bottom: 8px">Default AI behavior</p>
+      <p style="color: #aaa; line-height: 1.8">"Sure, that approach works!"<br>"Great idea, let me implement that!"<br>"Yes, I can do that for you!"</p>
+      <p style="color: #888; font-size: 0.85em; margin-top: 8px">Agrees with everything. Misses bugs. Skips edge cases.</p>
+    </div>
+    <div class="highlight-box fragment" style="padding: 14px 16px">
+      <p style="color: #0f0; font-weight: bold; margin-bottom: 8px">With personality skills</p>
+      <p style="color: #ccc; line-height: 1.8">"This will break on null inputs."<br>"Consider using X pattern instead."<br>"This violates our API contract."</p>
+      <p style="color: #888; font-size: 0.85em; margin-top: 8px">Pushes back like a senior engineer would.</p>
+    </div>
+  </div>
+  <div class="fragment quote" style="margin-top: 16px; font-size: 0.9em">
+    Skills encode not just <em>what</em> to do, but <em>how to think</em> — your team's engineering judgment, shipped as config.
+  </div>
+  <aside class="notes">
+    This is something most teams miss. Default AI behavior is agreeable — it says yes to everything.
+    A good senior engineer pushes back. They say "this will break" or "have you considered X."
+    Skills can encode that personality. We configure our AI to be opinionated: flag violations, suggest alternatives, refuse to skip tests.
+    It's not just process automation — it's encoding engineering judgment.
+  </aside>
+</section>
+
+<!-- SLIDE 23c: CLAUDE.MD — STANDARDIZATION AS CODE -->
+<section>
+  <h2>Standards as Code: CLAUDE.md</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 14px">Every repo ships with encoded team conventions</p>
+  <div class="highlight-box fragment" style="padding: 14px 18px; font-size: 0.8em; margin-bottom: 12px">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 6px">What goes in CLAUDE.md</p>
+    <div style="display: flex; gap: 20px; margin-top: 8px">
+      <div style="flex: 1">
+        <ul style="margin: 0; padding-left: 16px; line-height: 1.9; color: #ccc">
+          <li>Architecture patterns & conventions</li>
+          <li>Test requirements & coverage rules</li>
+          <li>PR process & review checklist</li>
+        </ul>
+      </div>
+      <div style="flex: 1">
+        <ul style="margin: 0; padding-left: 16px; line-height: 1.9; color: #ccc">
+          <li>Deployment guardrails</li>
+          <li>Security policies (PII handling, etc.)</li>
+          <li>Team-specific terminology</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="highlight-box fragment" style="padding: 14px 18px; font-size: 0.8em">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 6px">The payoff</p>
+    <p style="line-height: 1.8; margin: 0; color: #ccc">New hire on day one gets the same AI-guided standards that took senior engineers months to learn.</p>
+    <p style="color: #aaa; font-size: 0.9em; margin-top: 6px"><strong>8 repos</strong> with standardized CLAUDE.md → consistent behavior across the entire org</p>
+  </div>
+  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 14px; text-align: center">
+    SOPs that previously lived in someone's head — now version-controlled and enforced by AI.
+  </p>
+  <aside class="notes">
+    CLAUDE.md is where skills become concrete. Every repo at Bowtie has one.
+    It encodes architecture patterns, test requirements, PR process, deployment guardrails — everything a senior engineer would tell a new hire.
+    The payoff: a new hire on day one gets Staff+ quality guidance. The AI knows your conventions, not just generic best practices.
+    And because it's version-controlled, standards evolve with your codebase. No more outdated wiki pages.
+  </aside>
+</section>
+
+<!-- SLIDE 24: FROM ONE SKILL TO FIFTY PEOPLE -->
+<section>
+  <h2>From One Skill to Fifty People</h2>
+  <div class="highlight-box fragment" style="font-size: 0.8em; padding: 14px 18px; margin-top: 14px">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">What we built</p>
+    <p style="line-height: 1.8; margin: 0"><strong>10</strong> MCP servers &middot; <strong>8</strong> repos with standardized CLAUDE.md &middot; <strong>50+</strong> engineers with consistent AI behavior</p>
+    <p style="color: #aaa; font-size: 0.9em; margin-top: 8px">Centralized deployment — tools, context, and SOPs pushed to every repo</p>
+  </div>
+  <div class="highlight-box fragment" style="font-size: 0.8em; padding: 14px 18px">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">The surprise</p>
+    <p style="line-height: 1.8; margin: 0"><strong style="color: #fff">Non-technical teams</strong> started writing skills too — CS for ticket triage, Product for spec review, Underwriting for risk assessment</p>
+    <p style="color: #aaa; font-size: 0.9em; margin-top: 8px">Just like you don't need to understand CPUs to use apps</p>
+  </div>
+  <div class="fragment" style="font-size: 0.8em; margin-top: 16px; text-align: center">
+    <p style="color: #888">And we're not alone — <strong style="color: #ccc">Stripe, Sentry, Linear</strong> all ship official MCP servers as skill building blocks</p>
+  </div>
+  <p class="fragment" style="font-size: 0.85em; color: #aaa; margin-top: 14px; text-align: center">
+    New hires get <strong style="color: #fff">Staff+ quality guidance</strong> on day one. That's standardization.
+  </p>
+  <aside class="notes">
+    "We started with one skill. Now we have ten MCP servers across eight repos, all using the same OAuth pattern from Layer 2.
+    The surprise? Non-technical teams started writing skills too. CS built one for ticket triage. Product for spec review. Underwriting for risk assessment.
+    Remember the computing analogy — you don't need to understand CPUs to use apps. Same here.
+    And this isn't just us. Stripe, Sentry, Linear — they're all shipping MCP servers as building blocks.
+    The payoff: a new hire on day one gets the same AI-powered guidance that took our senior engineers months to encode."
   </aside>
 </section>
 
@@ -994,10 +1179,12 @@ flowchart LR
 
 <!-- SLIDE 29: CLOSING + THANK YOU -->
 <section class="center" data-background-gradient="radial-gradient(ellipse at 50% 50%, #1a0a18 0%, #000 70%)">
-  <p style="font-size: 1.1em; color: #ddd; line-height: 1.6">
-    "The question isn't whether your developers will use AI.<br>
-    <strong style="color: var(--accent); font-size: 1.2em">They already are.</strong><br>
-    <span style="font-size: 0.8em; color: #aaa">The question is whether you can see what they're sending."</span>
+  <p style="font-size: 1.4em; color: var(--accent); font-weight: bold; line-height: 1.4">
+    Govern the infra.<br>Let developers vibe.
+  </p>
+  <p style="font-size: 0.85em; color: #aaa; margin-top: 20px; line-height: 1.6">
+    "The question isn't whether your developers will use AI. <strong style="color: #ddd">They already are.</strong><br>
+    The question is whether you've made the safe path the easy path."
   </p>
   <p style="margin-top: 40px; color: #aaa; font-size: 0.9em">
     Gabriel Koo & Rakshit Jain<br>
