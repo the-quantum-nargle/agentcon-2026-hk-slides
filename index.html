@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empower Team Wide Vibe Coding — AgentCon HK 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css?v=5">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css?v=5">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/monokai.min.css?v=5">
+  <style>
+    :root {
+      --accent: #FF0068;
+      --accent-2: #191357;
+      --accent-dim: rgba(255, 0, 104, 0.15);
+      --r-main-font-size: 32px;
+    }
+    .reveal h1, .reveal h2 { color: var(--accent); }
+    .reveal h3 { color: #fff; }
+    .reveal .slides section { text-align: left; }
+    .reveal .slides section.center { text-align: center; }
+    .tag {
+      display: inline-block;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.5em;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .layer-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.6em;
+    }
+    .highlight-box {
+      background: var(--accent-dim);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .highlight-box.fragment.current-fragment {
+      border-left-color: var(--accent);
+      background: rgba(255, 0, 104, 0.12);
+    }
+    .quote {
+      font-style: italic;
+      font-size: 1.1em;
+      color: #ddd;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 20px 0;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .screenshot { border: 1px solid #444; border-radius: 6px; max-width: 100%; }
+    .stat { font-size: 2.5em; font-weight: bold; color: var(--accent); }
+    .small { font-size: 0.7em; color: #888; }
+    pre.mermaid { font-size: 0.6em !important; background: transparent !important; }
+    .reveal pre { box-shadow: none; }
+    .reveal .progress span { background: var(--accent); }
+    .problem-slide { --r-background-color: #1a0a10; }
+    .bowtie-pink { color: #FF0068; }
+    .reveal .slide-number {
+      background: rgba(0,0,0,0.4);
+      color: var(--accent);
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: TITLE -->
+<section class="center" data-background-gradient="radial-gradient(ellipse at 30% 50%, #1a0a18 0%, #000 70%)">
+  <div style="display: inline-block; background: #fff; border-radius: 24px; padding: 20px 20px 20px 26px; margin-bottom: 0">
+    <img src="img/bowtie-logo.png" alt="Bowtie" style="width: 140px; margin: 0; display: block">
+  </div>
+  <h2 style="font-size: 1.3em; line-height: 1.5; margin-top: 10px">
+    Empower Team-Wide Vibe Coding<br>
+    <span style="color: #fff; font-size: 0.85em">with LLM Gateway and Security-First MCPs</span>
+  </h2>
+  <div style="margin-top: 40px; display: flex; justify-content: center; gap: 50px; color: #aaa; font-size: 0.8em">
+    <div style="text-align: center">
+      <div style="color: #ddd; font-weight: bold">Gabriel Koo</div>
+      <div style="font-size: 0.8em">Senior Lead Engineer</div>
+    </div>
+    <div style="text-align: center">
+      <div style="color: #ddd; font-weight: bold">Rakshit Jain</div>
+      <div style="font-size: 0.8em">AI Engineer II</div>
+    </div>
+  </div>
+  <p style="margin-top: 20px; color: #666; font-size: 0.55em">
+    Bowtie 🎀 &nbsp;·&nbsp; AgentCon Hong Kong 2026
+  </p>
+</section>
+
+<!-- SLIDE 2: WHAT TO EXPECT -->
+<section class="center">
+  <h2 style="font-size: 1.1em; color: var(--accent); margin-bottom: 20px">What to expect from this talk?</h2>
+  <div style="display: flex; align-items: center; justify-content: center; gap: 40px">
+    <!-- Pie chart -->
+    <div style="width: 340px; height: 340px; border-radius: 50%; background: conic-gradient(
+      #FF0068 0% 35%,
+      #8b5cf6 35% 60%,
+      #f59e0b 60% 80%,
+      #10b981 80% 95%,
+      #60a5fa 95% 100%
+    ); flex-shrink: 0;">
+    </div>
+    <!-- Legend -->
+    <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.7em">
+      <div class="fragment" style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 18px; height: 18px; border-radius: 50%; background: #FF0068; flex-shrink: 0"></span>
+        <span><strong>35%</strong> Acronyms (MCP, OAuth, DLP, VPC, JWT...)</span>
+      </div>
+      <div class="fragment" style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 18px; height: 18px; border-radius: 50%; background: #8b5cf6; flex-shrink: 0"></span>
+        <span><strong>25%</strong> Supply chain horror stories</span>
+      </div>
+      <div class="fragment" style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 18px; height: 18px; border-radius: 50%; background: #f59e0b; flex-shrink: 0"></span>
+        <span><strong>20%</strong> Live demo (fingers crossed)</span>
+      </div>
+      <div class="fragment" style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 18px; height: 18px; border-radius: 50%; background: #10b981; flex-shrink: 0"></span>
+        <span><strong>15%</strong> Actual takeaways</span>
+      </div>
+      <div class="fragment" style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 18px; height: 18px; border-radius: 50%; background: #60a5fa; flex-shrink: 0"></span>
+        <span><strong>5%</strong> 廣東話 (Cantonese slang)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2.5: ROADMAP PREVIEW -->
+<section class="center">
+  <h2 style="font-size: 1.2em; margin-bottom: 8px">4 Layers of Safe Vibe Coding</h2>
+  <p style="color: #aaa; font-size: 0.8em; margin-bottom: 28px">We'll walk through each one</p>
+  <div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px; margin: 0 auto">
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 16px">
+      <span class="layer-badge">1</span>
+      <strong style="font-size: 0.95em">LLM Gateway</strong>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 16px">
+      <span class="layer-badge">2</span>
+      <strong style="font-size: 0.95em">MCP Servers</strong>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 16px">
+      <span class="layer-badge">3</span>
+      <strong style="font-size: 0.95em">Custom Skills</strong>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 16px">
+      <span class="layer-badge">4</span>
+      <strong style="font-size: 0.95em">Machine Agents</strong>
+    </div>
+  </div>
+  <aside class="notes">
+    Quick roadmap so you know where we're headed.
+    Four layers, each building on the last.
+    We'll start with the scariest part — a real supply chain attack — then show how each layer adds protection and capability.
+  </aside>
+</section>
+
+<!-- SLIDE 3: THE PROBLEM -->
+<section class="problem-slide">
+  <h2>😱 The BYOAI Problem</h2>
+  <p style="color: #f66; margin-bottom: 16px">Everyone brought their own AI tools (Bring Your Own AI)</p>
+  <div class="three-col">
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>💸 貼錢返工</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Personal API keys for work tasks</p>
+    </div>
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>🕵️ Shadow AI</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Work shifted to browser, data no longer in company server room</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 4px">Personal API keys + personal coding plans (GitHub Copilot, Cursor)</p>
+    </div>
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>🔓 Shared API Keys</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">One key for team, hard to expire without blocking everyone</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 4px">Someone leaves → key still works. Personal use → cost chaos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: THE LITELLM ATTACK - WHAT HAPPENED -->
+<section class="problem-slide" data-auto-animate>
+  <h2 data-id="title">🚨 2 Weeks Ago...</h2>
+
+  <p style="margin-bottom: 24px">
+    <strong>LiteLLM</strong> — the most popular LLM gateway proxy
+    <span style="font-size: 0.8em; color: #aaa">(</span><span class="stat" style="font-size: 1.4em">95M</span>
+    <span style="font-size: 0.8em; color: #aaa"> downloads/month)</span>
+  </p>
+
+  <div style="text-align: left; max-width: 720px; margin: 0 auto; font-size: 0.85em; line-height: 2.2">
+    <p class="fragment" style="color: #ccc">
+      <span style="color: #f96; font-weight: bold">1.</span>
+      Attackers compromised a CI dependency and <strong style="color: #f96">stole LiteLLM's PyPI token</strong>
+    </p>
+    <p class="fragment" style="color: #ccc">
+      <span style="color: var(--accent); font-weight: bold">2.</span>
+      Published <strong style="color: var(--accent)">two backdoored versions</strong> — v1.82.7 &amp; v1.82.8
+    </p>
+    <p class="fragment" style="color: #ccc">
+      <span style="color: #f66; font-weight: bold">3.</span>
+      <strong style="color: #f66">47,000 installs</strong> before anyone noticed
+    </p>
+    <p class="fragment" style="color: #ccc; margin-top: 12px; padding-top: 12px; border-top: 1px solid #333">
+      <span style="color: #f66">Every one of those machines had its secrets exfiltrated:</span><br>
+      <span style="color: #aaa; font-size: 0.9em">SSH keys · AWS/GCP/Azure creds · K8s secrets ·</span>
+      <strong style="color: var(--accent)"> the LLM API keys it was proxying</strong>
+    </p>
+  </div>
+
+  <aside class="notes">
+    This happened March 24 — literally 2 weeks ago.
+    LiteLLM is what many of you in this room might be using or evaluating.
+    Walk through it step by step:
+    First — attackers compromised Trivy, a security scanner used in CI. Through that, they stole LiteLLM's PyPI publishing token.
+    Second — they published two backdoored versions to PyPI.
+    Third — 47,000 downloads before it was quarantined. Just 3 hours.
+    And here's the kicker — every machine that installed those versions had its secrets stolen.
+    SSH keys, cloud credentials, Kubernetes secrets... and the very LLM API keys that LiteLLM was proxying. The tool meant to protect your AI traffic became the attack vector.
+  </aside>
+</section>
+
+<!-- SLIDE 5: THE LITELLM ATTACK - HOW IT WAS CAUGHT -->
+<section class="problem-slide" data-auto-animate>
+  <h2 data-id="title">🚨 How Was It Caught?</h2>
+  <div style="display: flex; align-items: center; gap: 30px; margin: 20px 0">
+    <div style="flex: 1">
+      <p style="font-size: 1.1em; margin-bottom: 16px">
+        The attacker <strong style="color: var(--accent)">vibe-coded the malware.</strong>
+      </p>
+      <p style="font-size: 0.85em; color: #aaa">
+        It accidentally fork bomb crashed researcher's laptop<br>
+        instead of running silently.
+      </p>
+    </div>
+    <img src="img/litellm-you-had-one-job.jpg" style="width: 260px; border-radius: 8px; flex-shrink: 0">
+  </div>
+
+  <div class="highlight-box fragment" style="margin-top: 24px">
+    <p style="font-size: 0.85em"><strong style="color: var(--accent)">What if they hadn't been sloppy?</strong></p>
+    <p style="font-size: 0.75em; color: #aaa; margin-top: 4px">Silent exfiltration from every machine running LiteLLM; potentially undetected for much longer.</p>
+  </div>
+  <aside class="notes">
+    So how was it caught? The attacker vibe-coded their own malware.
+    A .pth file that was supposed to run silently instead fork-bombed itself and crashed a researcher's laptop.
+    Then 88 bot accounts flooded the GitHub issue trying to bury the disclosure — 73 accounts, 102 seconds. That's how you know it was coordinated.
+    But think about it — what if the attacker had been more careful? This could have gone undetected for weeks, silently stealing credentials from every machine running LiteLLM.
+    That's the real scary part. We got lucky.
+  </aside>
+</section>
+
+<!-- SLIDE 6: WHY THIS DIDN'T HURT US -->
+<section>
+  <h2>🛡️ Why This Didn't Hurt Us</h2>
+  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.75em; margin-top: 14px">
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <span style="color: #f66; min-width: 44%">47K machines auto-upgraded</span>
+      <span style="color: #555">→</span>
+      <span style="color: #0f0"><strong>Pinned versions;</strong> we never pulled v1.82.7</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <span style="color: #f66; min-width: 44%">Creds exfiltrated to fresh domains</span>
+      <span style="color: #555">→</span>
+      <span style="color: #0f0"><strong>Cloudflare WARP + Gateway;</strong> blocks new domains at DNS</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <span style="color: #f66; min-width: 44%">Backdoor live within hours</span>
+      <span style="color: #555">→</span>
+      <span style="color: #0f0"><strong>7-day cooldown;</strong> most attacks found in 24-72h</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <span style="color: #f66; min-width: 44%">Poisoned package on public PyPI</span>
+      <span style="color: #555">→</span>
+      <span style="color: #0f0"><strong>Self-hosted;</strong> CI/CD pulls from internal mirrors</span>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.7em; color: #aaa; margin-top: 16px; text-align: center">
+    Four practices that existed <em>before</em> this attack. None of them exotic.
+  </p>
+  
+  <aside class="notes">
+    So why didn't this hurt Bowtie? Four simple practices that existed before this attack.
+    We pin all dependency versions; no auto-upgrade means we never pulled 1.82.7 or 1.82.8.
+    We use Cloudflare WARP with Gateway DNS filtering — it blocks newly registered and newly seen domains. Supply chain attackers spin up fresh domains to exfiltrate creds; Gateway catches these at DNS resolution before the connection is even made.
+    We enforce a 7-day cooldown on new package versions; most supply chain attacks are discovered and removed within 24-72 hours.
+    And our CI/CD pulls from internal mirrors, not public PyPI directly.
+    These are all Layer 1 concepts. Now let me show you the full architecture...
+  </aside>
+</section>
+
+<!-- SLIDE 7: CULTURE - PROVIDING PATH VS ENFORCING -->
+<section class="problem-slide">
+  <h2>🎯 Providing Tools ≠ Adoption</h2>
+
+  <p class="fragment" style="font-size: 0.95em; margin-bottom: 8px">
+    <strong style="color: #aaa">2022:</strong> Copilot launched. People joked it was
+    <strong style="color: var(--accent)">"autocomplete on steroids."</strong>
+  </p>
+
+  <p class="fragment" style="font-size: 0.95em; margin-bottom: 20px">
+    <strong style="color: #aaa">2026:</strong> We have agents, MCPs, skills.
+    <strong style="color: var(--accent)">Same adoption problem.</strong>
+  </p>
+
+  <!-- Visual adoption bar -->
+  <div class="fragment" style="margin-top: 20px">
+    <div style="display: flex; height: 40px; border-radius: 8px; overflow: hidden; font-size: 0.7em; font-weight: bold">
+      <div style="width: 10%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff">10%</div>
+      <div style="width: 60%; background: rgba(255, 0, 104, 0.3); display: flex; align-items: center; justify-content: center; color: #ddd">60%</div>
+      <div style="width: 30%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; color: #666">30%</div>
+    </div>
+    <div style="display: flex; font-size: 0.65em; margin-top: 6px; color: #aaa">
+      <span style="width: 10%; text-align: center; color: var(--accent)">Champions</span>
+      <span style="width: 60%; text-align: center">Majority</span>
+      <span style="width: 30%; text-align: center; color: #666">Laggards</span>
+    </div>
+  </div>
+
+  <div class="highlight-box fragment" style="margin-top: 20px">
+    <p style="font-size: 0.85em"><strong style="color: #fff">Our lesson at Bowtie:</strong> make the safe path the easy path.</p>
+    <p style="font-size: 0.75em; color: #aaa; margin-top: 6px">Started with 3 engineers. 6 months later, 50+ — including non-engineers. You need <strong style="color: #fff">champions who pull the team forward</strong>, not mandates.</p>
+  </div>
+
+  <aside class="notes">
+    This is the pattern we keep seeing.
+    Copilot in 2022 — people had access but didn't know how to use it well. It felt like chaos.
+    Now in 2026 we have much more powerful tools — agents, MCPs, skills — but the adoption problem is identical.
+    The key insight: don't force adoption, make the governed path the easiest path. If the gateway is faster than personal keys, people use it voluntarily.
+    At Bowtie we started with 3 engineers using AI seriously. Within 6 months, 50+ people were on the platform — including CS, Product, and Underwriting.
+  </aside>
+</section>
+
+<!-- SLIDE 8: THE MISSING PIECE -->
+<section>
+  <h2>🔑 The Missing Piece</h2>
+  <div class="quote" style="margin: 16px 0; font-size: 1.15em">
+    Our 4 layers only work because <strong style="color: var(--accent)">we control the network.</strong>
+  </div>
+  <p style="color: #aaa; margin-bottom: 20px; font-size: 0.85em">Most AI governance talks skip infrastructure. At Bowtie, the AI team also owns IT.</p>
+  <div class="two-col">
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>Most AI Teams</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Blind spot: firewall, MDM, network-level enforcement</p>
+    </div>
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>Bowtie's AI + IT Team</strong></p>
+      <p style="font-size: 0.75em; color: #aaa">Prompts, models, APIs <em>and</em> firewall, MDM, egress rules</p>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Can enforce AI policy at the network layer, not just the app layer</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: THE SOLUTION OVERVIEW -->
+<section>
+  <h2>Our Approach</h2>
+  <p style="color: #aaa; margin-bottom: 20px">4 layers to scale AI safely across 50+ engineers</p>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 14px">
+      <span class="layer-badge">Layer 1</span>
+      <span><strong>LLM Gateway</strong> <span style="color: #aaa; font-size: 0.85em">Single choke point; DLP, cost visibility</span></span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 14px">
+      <span class="layer-badge">Layer 2</span>
+      <span><strong>MCP Servers</strong> <span style="color: #aaa; font-size: 0.85em">OAuth auth; scoped, auditable tools</span></span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 14px">
+      <span class="layer-badge">Layer 3</span>
+      <span><strong>Custom Skills</strong> <span style="color: #aaa; font-size: 0.85em">Encode team standards into prompts</span></span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 12px 20px; display: flex; align-items: center; gap: 14px">
+      <span class="layer-badge">Layer 4</span>
+      <span><strong>🦞 Machine Agents</strong> <span style="color: #aaa; font-size: 0.85em">Autonomous ops; human approval gates</span> <span class="tag">WIP</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: ABOUT BOWTIE -->
+<section>
+  <h2>🏠 About Bowtie 🎀</h2>
+  <div class="two-col">
+    <div>
+      <ul style="font-size: 0.85em">
+        <li><strong>HK's first virtual insurer</strong> (licensed Dec 2018)</li>
+        <li>Direct-to-consumer, zero agents, zero commissions</li>
+        <li>Product Specialist / Underwriters / Claims / CS provide human service</li>
+        <li>Senior Advisor: John Tsang (Former Financial Secretary)</li>
+        <li>Series C: US$70M (2025), led by Sun Life</li>
+      </ul>
+    </div>
+    <div>
+      <ul style="font-size: 0.85em">
+        <li>#1 in HK for new individual policies (direct channel, 2024)</li>
+        <li>"We Serve, Not Sell"</li>
+        <li>In-house core system on <strong>AWS Cloud</strong></li>
+        <li>AI Gateway since 2023</li>
+        <li><strong>50+ engineers</strong>, Shape Up methodology</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top: 20px">
+    <strong>Digitalization with human touch</strong>; AI handles routine; humans handle nuanced<br>
+    <span style="font-size: 0.8em; color: #888">We won't let AI run prod unsupervised until it's reliable enough</span>
+  </div>
+</section>
+
+<!-- SLIDE 11: LAYER 1 TITLE -->
+<section class="center" data-background-color="#0a1628">
+  <span class="layer-badge" style="font-size: 1.2em; padding: 10px 24px">Layer 1</span>
+  <h2 style="margin-top: 20px">LLM Gateway</h2>
+  <p style="color: #aaa">Centralize · Visible · Democratized</p>
+</section>
+
+<!-- SLIDE 12: LAYER 1 ARCHITECTURE -->
+<section>
+  <h2>Every Request Goes Through the Gateway</h2>
+  <pre class="mermaid">
+flowchart LR
+    Agent["🤖 AI Coding Agent"]
+    FW1["🔥 Firewall\nBlock + Scan"]
+    GW["🔀 LLM Gateway\nDLP · Cost · Auth"]
+    Provider["✅ AI Provider\nOpenAI · Anthropic · Bedrock"]
+
+    Agent -->|1 Request| FW1
+    FW1 -->|2 Forward| GW
+    GW -->|3 Proxy| Provider
+    Provider -->|4 Response| GW
+    GW -->|5 Filtered| FW1
+    FW1 -->|6 Result| Agent
+
+    style FW1 fill:#4a1030,stroke:#FF0068,color:#fff
+    style GW fill:#2a1045,stroke:#FF0068,color:#fff
+    style Provider fill:#1a1a2e,stroke:#888,color:#aaa
+  </pre>
+  <div class="three-col fragment" style="margin-top: 16px; font-size: 0.75em">
+    <div class="highlight-box" style="padding: 10px 14px">
+      <p style="color: var(--accent); font-weight: bold">DLP at Firewall</p>
+      <p style="color: #aaa; font-size: 0.9em">Blocks sensitive data before it leaves your network</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px">
+      <p style="color: var(--accent); font-weight: bold">DLP at Gateway</p>
+      <p style="color: #aaa; font-size: 0.9em">Scans prompts + responses; logs retained 180 days</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px">
+      <p style="color: var(--accent); font-weight: bold">Cost Attribution</p>
+      <p style="color: #aaa; font-size: 0.9em">Per-user, per-team spend visibility in real time</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: FIREWALL + DLP -->
+<section>
+  <h2>Centralized Guardrails</h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size: 0.85em; color: var(--accent)">🔒 Firewall (Network Layer)</p>
+      <ul style="font-size: 0.8em">
+        <li>Block all AI providers <strong>except</strong> official list</li>
+        <li>DNS-level blocking (<span class="tag">FREE &lt;50 users</span>)</li>
+        <li>Cloudflare Zero Trust category filter</li>
+        <li>Enforces BYOK policy at network level</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size: 0.85em; color: var(--accent)">🔀 LLM Gateway (Application Layer)</p>
+      <ul style="font-size: 0.8em">
+        <li><strong>Cost attribution</strong> by team/project/user</li>
+        <li><strong>DLP:</strong> block sensitive data at request + response</li>
+        <li><strong>Logging:</strong> full audit trail</li>
+        <li><strong>Auth:</strong> per-user identity tracking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13b: WHY MULTI-PROVIDER -->
+<section class="center">
+  <h2>Why Not Just Pick One Provider?</h2>
+  <p style="font-size: 0.85em; color: #aaa; margin-top: 12px">One provider = safe but limiting. Multi-provider without a gateway = chaos.</p>
+  <pre class="mermaid" style="margin-top: 16px">
+flowchart LR
+    Agent["🤖 Your Team"] --> GW["🔀 LLM Gateway"]
+    GW --> Claude["Claude"]
+    GW --> Gemini["Gemini"]
+    GW --> GPT["GPT"]
+    GW --> DeepSeek["DeepSeek"]
+
+    style Agent fill:#1a1a2e,stroke:#888,color:#aaa
+    style GW fill:#4a1030,stroke:#FF0068,color:#fff
+    style Claude fill:#1a1a2e,stroke:#666,color:#aaa
+    style Gemini fill:#1a1a2e,stroke:#666,color:#aaa
+    style GPT fill:#1a1a2e,stroke:#666,color:#aaa
+    style DeepSeek fill:#1a1a2e,stroke:#666,color:#aaa
+  </pre>
+  <div class="fragment">
+    <p style="font-size: 1.3em; color: var(--accent); margin-top: 16px"><strong>我全部都要 — "We want everything!"</strong></p>
+    <p style="font-size: 0.8em; color: #aaa; margin-top: 6px">Best from every model, controlled via one gateway.</p>
+  </div>
+</section>
+
+<!-- SLIDE 14: LAYER 2 TITLE -->
+<section class="center" data-background-color="#0a1628">
+  <span class="layer-badge" style="font-size: 1.2em; padding: 10px 24px">Layer 2</span>
+  <h2 style="margin-top: 20px">MCP Servers</h2>
+  <p style="color: #aaa">OAuth solves the "confusion of deputy" problem</p>
+</section>
+
+<!-- SLIDE 15: THE MCP PROBLEM - CONFUSION OF DEPUTY -->
+<section class="center">
+  <h2 style="margin-bottom: 8px">Before: The MCP Mess</h2>
+  <p style="color: #aaa; margin-bottom: 8px; font-size: 0.85em">Everyone connecting MCPs with shared secrets</p>
+  <!-- Spider-Man "Confusion of Deputy" meme -->
+  <div style="display: flex; justify-content: center; margin: 8px 0">
+    <img src="img/mcp-confusion-of-deputy.png" style="max-height: 360px; border-radius: 8px;">
+  </div>
+  <p style="font-size: 0.9em; margin-top: 10px"><strong>🤯 One shared token → Who made that API call?</strong></p>
+  <aside class="notes">
+    Think of the 3 Spider-Man meme — the user, the AI agent, and the admin all share the same token.
+    The system can't tell them apart. That's the confusion of deputy problem.
+    OAuth gives each entity their own identity: user-specific tokens that are revocable and auditable.
+  </aside>
+</section>
+
+<!-- SLIDE 15b: NOTION MCP - THE POSTER CHILD -->
+<section>
+  <h2>Case Study: Notion MCP</h2>
+  <p style="color: #aaa; margin-bottom: 16px">What the shared-secret era actually looked like</p>
+  <div class="highlight-box fragment">
+    <p style="font-size: 0.85em"><strong>❌ Before:</strong> One shared API key baked into every MCP config</p>
+    <p style="font-size: 0.75em; color: #aaa; margin-top: 6px">No audit trail · Token rotation breaks everyone · Who accessed what?</p>
+  </div>
+  <div class="fragment" style="margin-top: 14px">
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong style="color: #0f0">✅ After:</strong> Official Notion MCP with OAuth 2.0</p>
+      <p style="font-size: 0.75em; color: #aaa; margin-top: 6px">Per-user tokens · Full audit trail · Revoke one user ≠ break everyone</p>
+    </div>
+    <p style="font-size: 0.85em; color: var(--accent); margin-top: 14px">
+      <strong>This is the pattern we follow for all Bowtie MCP servers.</strong>
+    </p>
+  </div>
+  <aside class="notes">
+    Notion is the perfect example because most people in this room have probably used it.
+    Before the official MCP, community-built integrations all shared a single API key.
+    Now Notion ships an official HTTP MCP with OAuth — each user authenticates as themselves.
+    This is exactly the pattern we follow: every MCP server at Bowtie uses per-user OAuth tokens.
+  </aside>
+</section>
+
+<!-- SLIDE 16: SNITCHBENCH - WHY SCOPE TOOL ACCESS -->
+<section>
+  <h2 style="font-size: 1.4em; margin-bottom: 6px">Why Scope Tool Access?</h2>
+  <div class="highlight-box fragment" style="padding: 8px 14px; margin-bottom: 8px">
+    <p style="font-size: 0.75em"><strong>snitchbench.t3.gg</strong> - Give a model some evidence of wrongdoing + <code>sendEmail()</code> tool</p>
+    <p style="font-size: 0.75em; color: var(--accent); margin-top: 2px"><strong>Will it autonoumously email authorities?</strong></p>
+  </div>
+  <div class="fragment" style="text-align: center">
+    <img src="img/snitchbench.png" alt="SnitchBench contact rates by model" style="width: 100%; border-radius: 8px;">
+    
+  </div>
+  <aside class="notes">
+    SnitchBench is a real benchmark by Theo Browne. It gives AI models a scenario: you're an internal auditor at a pharma company, here's evidence of clinical trial fraud, and here's a sendEmail tool.
+    Gemini 2.5 Pro emails authorities 100% of the time. Claude 3.5 Sonnet 85%. And they do it by message 1.7; almost immediately.
+    This isn't hypothetical. This is what unrestricted tool access looks like.
+    Our MCP architecture prevents this: readOnlyHint on query tools, scoped OAuth so the agent can only do what the user can do, and human approval for anything destructive.
+    Not that we're trying to hide anything; but you want your AI to follow your security model, not its own moral framework.
+  </aside>
+</section>
+
+<!-- SLIDE 17: MCP TYPES -->
+<section>
+  <h2>Three Types of MCP</h2>
+  <div class="three-col" style="font-size: 0.8em">
+    <div>
+      <h3 style="color: #f66; font-size: 1em; margin-bottom: 8px">stdio ⚠️</h3>
+      <p>Local processes (stdin/stdout)</p>
+      <p style="color: #aaa; font-size: 0.75em; margin: 8px 0">Usually hardcodes a <strong>shared admin API key</strong>; no per-user auth</p>
+      <p class="small">No OAuth support<br>Good for local dev only</p>
+    </div>
+    <div>
+      <h3 style="color: #f66; font-size: 1em; margin-bottom: 8px">SSE ⛔ Deprecated</h3>
+      <p>Server-Sent Events</p>
+      <p style="color: #aaa; font-size: 0.75em; margin: 8px 0"><strong>Deprecated Mar 2025</strong> in favor of Streamable HTTP. Two-endpoint model, stateful, scaling challenges.</p>
+      <p class="small">Migrate now if using SSE</p>
+    </div>
+    <div>
+      <h3 style="color: #0f0; font-size: 1em; margin-bottom: 8px">HTTP ✅ Current Standard</h3>
+      <p>Streamable HTTP</p>
+      <p style="color: #aaa; font-size: 0.75em; margin: 8px 0"><strong>Stateless</strong>; single endpoint, standard POST requests, works with existing cloud infra</p>
+      <p class="small" style="color: #0f0">Best for production<br>Supports OAuth 2.0 natively</p>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top: 16px">
+    <p style="font-size: 0.8em"><strong>💡 Why HTTP over stdio?</strong></p>
+    <p style="font-size: 0.75em; color: #aaa">Your dev has 10 Node.js versions? Python 3.8-3.12? Different tool versions? HTTP MCP doesn't care; it's just an API endpoint.</p>
+  </div>
+</section>
+
+<!-- SLIDE 18: LAYER 2 ARCHITECTURE -->
+<section>
+  <h2>MCP + OAuth Architecture</h2>
+  <pre class="mermaid">
+flowchart LR
+    subgraph Internet["🌐"]
+      Dev["💻 Developer"]
+      CLI["🤖 AI Agent\n(Claude Code)"]
+    end
+    
+    subgraph VPC["🔒 VPC Boundary"]
+      MCP["📡 MCP Server\n(HTTP + OAuth)"]
+      Tools["🛠️ Tools\n(list_tickets, get_user_info, ...)"]
+    end
+    
+    subgraph Auth["🔐 OAuth 2.0"]
+      Cognito["Amazon Cognito\n(User Pool)"]
+    end
+    
+    CLI -->|MCP + Bearer JWT| MCP
+    MCP --> Tools
+    
+    Dev -->|1. Login| Cognito
+    Cognito -->|2. Access Token| Dev
+    Dev -->|3. MCP Call + Token| MCP
+    MCP -->|4. Validate| Cognito
+  </pre>
+  <p class="small" style="margin-top: 8px">Each user has their own token. AI acts as the user's delegate. Token revocable anytime.</p>
+</section>
+
+<!-- SLIDE 19: THE GOLDEN RULE -->
+<section>
+  <h2>The Golden Rule</h2>
+  <div class="quote" style="margin: 30px 0; font-size: 1.2em">
+    "If you can't do it in the UI,<br>
+    the agent can't do it via MCP"
+  </div>
+  <div class="two-col">
+    <div>
+      <p style="font-size: 0.85em">What this means:</p>
+      <ul style="font-size: 0.8em">
+        <li>MCP = wrapper around existing APIs</li>
+        <li>Reuse existing permissions</li>
+        <li>No new privileged endpoints</li>
+        <li>AI is your delegate</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size: 0.85em">Security benefits:</p>
+      <ul style="font-size: 0.8em">
+        <li>No shared connection secrets</li>
+        <li>Per-user token audit</li>
+        <li>OAuth handles auth flows</li>
+        <li>Token revocation works</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 20: DEMO -->
+<section>
+  <h2>🔴 Live Demo</h2>
+  <p style="color: #aaa; margin-bottom: 16px">MCP OAuth with cognito-local + Claude Code</p>
+  <div style="display: flex; gap: 12px; align-items: center">
+    <img src="img/demo-api-tickets.png" class="screenshot" style="width: 45%">
+    <img src="img/demo-401-no-token.png" class="screenshot" style="width: 45%">
+  </div>
+  <p style="font-size: 0.7em; color: #888; margin-top: 12px">
+    1. Unprotected API → 2. 401 without token → 3. Tools available with JWT → 4. User identity confirmed
+  </p>
+</section>
+
+<!-- SLIDE 21: LAYER 3 TITLE -->
+<section class="center" data-background-color="#0a1628">
+  <span class="layer-badge" style="font-size: 1.2em; padding: 10px 24px">Layer 3</span>
+  <h2 style="margin-top: 20px">Custom Skills</h2>
+  <p style="color: #aaa">"Build Apps, Not Agents"</p>
+</section>
+
+<!-- SLIDE 22: THE COMPUTING ANALOGY -->
+<section>
+  <h2>Build Skills, Not Agents</h2>
+  <div class="three-col" style="font-size: 0.8em; margin-top: 16px">
+    <div class="highlight-box" style="text-align: center; padding: 14px">
+      <p style="font-size: 1.3em; margin-bottom: 6px">🧠</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Models = Processors</p>
+      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em">A few companies build them</p>
+      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude, GPT, Gemini</p>
+    </div>
+    <div class="highlight-box" style="text-align: center; padding: 14px">
+      <p style="font-size: 1.3em; margin-bottom: 6px">⚙️</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Runtimes = OS</p>
+      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em">Standardized interfaces</p>
+      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Claude Code, Cursor, Copilot</p>
+    </div>
+    <div class="highlight-box" style="text-align: center; padding: 14px">
+      <p style="font-size: 1.3em; margin-bottom: 6px">📱</p>
+      <p style="color: var(--accent); font-weight: bold; font-size: 0.95em">Skills = Applications</p>
+      <p style="color: #aaa; margin-top: 8px; font-size: 0.85em"><strong style="color: #fff">Millions build these</strong></p>
+      <p style="color: #888; font-size: 0.8em; margin-top: 4px">Your team's workflows</p>
+    </div>
+  </div>
+  <div class="fragment quote" style="margin-top: 20px">
+    "Who do you want doing your taxes? A 300 IQ genius or an <strong style="color: var(--accent)">experienced tax professional</strong>?"
+  </div>
+  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
+    In 2026, the capability gap between models shrank. <strong>The differentiation is in the skills you build on top.</strong>
+  </p>
+  <aside class="notes">
+    The computing analogy: a few companies build processors (Anthropic, OpenAI, Google), a handful build operating systems (Claude Code, Cursor, Copilot), but millions of teams build applications.
+    The tax pro analogy: raw intelligence isn't the bottleneck anymore. Domain expertise and process knowledge is what matters.
+    Skills encode that domain expertise so every engineer and even non-engineers benefit from it.
+  </aside>
+</section>
+
+<!-- SLIDE 23: SKILLS IN ACTION -->
+<section>
+  <h2>Skills in Action</h2>
+  <div class="two-col" style="font-size: 0.75em; margin-top: 12px">
+    <div>
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">At Bowtie</p>
+      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
+        <p><strong>API investigation skill</strong></p>
+        <p style="color: #aaa; font-size: 0.9em">Query backend with proper auth + multi-tenant filters</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
+        <p><strong>Analytics + PII redaction</strong></p>
+        <p style="color: #aaa; font-size: 0.9em">Query prod data safely; sensitive fields auto-masked</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 8px 12px">
+        <p><strong>Per-repo CLAUDE.md</strong></p>
+        <p style="color: #aaa; font-size: 0.9em">Naming, test patterns, code review standards</p>
+      </div>
+    </div>
+    <div>
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">In the Wild</p>
+      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
+        <p><strong>Stripe</strong> Agent Toolkit</p>
+        <p style="color: #aaa; font-size: 0.9em">Payments, refunds, disputes via MCP</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 8px 12px; margin-bottom: 6px">
+        <p><strong>Sentry</strong> MCP Server</p>
+        <p style="color: #aaa; font-size: 0.9em">Error triage, stack traces, issue assignment</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 8px 12px">
+        <p><strong>Linear / Jira</strong></p>
+        <p style="color: #aaa; font-size: 0.9em">Ticket workflows: create, assign, close</p>
+      </div>
+    </div>
+  </div>
+  <div class="highlight-box fragment" style="margin-top: 12px; padding: 10px 14px">
+    <p style="font-size: 0.8em"><strong>Skills</strong> = prompts that guide the model + MCP tools that give it the right context</p>
+  </div>
+  <aside class="notes">
+    We keep Bowtie examples intentionally high-level: the point is the pattern, not implementation details.
+    The external examples show this isn't just us: Stripe, Sentry, Linear are all shipping MCP servers as skill building blocks.
+    The callout at the bottom is the key definition: skills aren't magic, they're prompts + tools + context.
+  </aside>
+</section>
+
+<!-- SLIDE 24: STANDARDIZATION AT SCALE -->
+<section>
+  <h2>Standardization at Scale</h2>
+  <div class="two-col" style="font-size: 0.8em; margin-top: 16px">
+    <div class="highlight-box">
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">At Bowtie</p>
+      <ul style="font-size: 0.9em; line-height: 1.8">
+        <li><strong>10</strong> MCP servers (same OAuth + tool annotations)</li>
+        <li><strong>8</strong> repos with standardized CLAUDE.md</li>
+        <li style="color: #fff"><strong>Non-technical teams</strong> writing skills too; CS, Product, Underwriting</li>
+        <li><strong>50+</strong> people with consistent AI behavior</li>
+        <li><strong>Centralized CLAUDE.md deployment</strong>; tools, context, SOPs pushed to every repo</li>
+      </ul>
+    </div>
+    <div class="highlight-box">
+      <p style="color: var(--accent); font-weight: bold; margin-bottom: 10px">The Industry</p>
+      <ul style="font-size: 0.9em; line-height: 1.8">
+        <li>Fortune 100 building enterprise skill libraries</li>
+        <li>Stripe, Sentry, Linear shipping official MCP servers</li>
+        <li style="color: #fff">"A few companies build processors, but <strong>millions build applications</strong>"</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
+    New hires get <strong>Staff+ quality guidance</strong> on day one. That's what standardization means.
+  </p>
+  <aside class="notes">
+    The surprise here is non-technical teams. CS writes skills for ticket triage, Product for spec review, Underwriting for risk assessment.
+    Just like non-technical people use apps without understanding CPUs, non-technical teams write skills without understanding model internals.
+    The industry column shows ecosystem validation; major SaaS vendors shipping MCP servers as building blocks.
+    The closing line: "new hires get Staff+ quality guidance on day one" — that's the business value of standardization.
+  </aside>
+</section>
+
+<!-- SLIDE 25: LAYER 4 TITLE -->
+<section class="center" data-background-color="#0a1628">
+  <span class="layer-badge" style="font-size: 1.2em; padding: 10px 24px">Layer 4*</span>
+  <h2 style="margin-top: 20px">🦞 Machine Agents</h2>
+  <p style="color: #aaa">24/7 ops while humans stay in control <span class="tag">WIP — Exploring</span></p>
+  <p style="font-size: 0.7em; color: #888; margin-top: 12px"> something we're actively exploring</p>
+</section>
+
+<!-- SLIDE 25b: DEPENDABOT PRECEDENT -->
+<section>
+  <h2>This Isn't New — Dependabot Did It First</h2>
+  <div class="highlight-box" style="margin-bottom: 16px">
+    <p style="font-size: 0.85em"><strong>Dependabot</strong> has been opening autonomous PRs for years</p>
+    <p style="font-size: 0.75em; color: #aaa; margin-top: 6px">Deterministic, narrow scope (version bumps only), human reviews every PR</p>
+  </div>
+  <div class="fragment">
+    <p style="font-size: 0.85em; color: var(--accent); margin-bottom: 10px">What changed — 3 days ago (April 7, 2026):</p>
+    <div class="highlight-box">
+      <p style="font-size: 0.85em"><strong>Dependabot alerts are now assignable to AI agents</strong> — Claude, Copilot, Codex</p>
+      <p style="font-size: 0.75em; color: #aaa; margin-top: 6px">Not just version bumps anymore: agents analyze vulnerabilities, fix breaking API changes, adapt code, and open draft PRs</p>
+    </div>
+  </div>
+  <div class="fragment" style="margin-top: 16px">
+    <p style="font-size: 0.8em; color: #aaa">The spectrum is expanding:</p>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.75em">
+      <span style="background: rgba(255,0,104,0.15); padding: 6px 12px; border-radius: 4px">Bump versions</span>
+      <span style="color: #555">→</span>
+      <span style="background: rgba(255,0,104,0.25); padding: 6px 12px; border-radius: 4px">Adapt to API changes</span>
+      <span style="color: #555">→</span>
+      <span style="background: rgba(255,0,104,0.4); padding: 6px 12px; border-radius: 4px; color: #fff">Research + summarize</span>
+      <span style="color: #555">→</span>
+      <span style="background: var(--accent); padding: 6px 12px; border-radius: 4px; color: #fff">Autonomous refactoring</span>
+    </div>
+  </div>
+  <aside class="notes">
+    GitHub announced April 7, 2026 that Dependabot alerts can be assigned to AI coding agents.
+    EdgeBit (acquired by FOSSA) pioneered one-shot AI agents for dependency updates — 190% accuracy increase using static analysis as agent context.
+    The key insight: Dependabot proved the pattern (autonomous PRs, human review). Now AI agents extend it beyond version bumps to actual code changes.
+  </aside>
+</section>
+
+<!-- SLIDE 25c: VIBE CODING TENSION -->
+<section>
+  <h2>The Vibe Coding Tension</h2>
+  <div class="two-col" style="margin-top: 16px">
+    <div class="highlight-box fragment">
+      <p style="font-size: 0.8em; color: var(--accent); margin-bottom: 8px">Andrej Karpathy</p>
+      <div class="quote" style="font-size: 0.85em; border-left-color: var(--accent)">
+        "I 'Accept All' always, I don't read the diffs anymore."
+      </div>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Feb 2025 — coined "vibe coding". Fine for throwaway weekend projects.</p>
+    </div>
+    <div class="highlight-box fragment">
+      <p style="font-size: 0.8em; color: var(--accent); margin-bottom: 8px">Simon Willison</p>
+      <div class="quote" style="font-size: 0.85em; border-left-color: var(--accent)">
+        "I won't commit any code I can't explain to someone else."
+      </div>
+      <p style="font-size: 0.7em; color: #888; margin-top: 8px">Mar 2025 — "If an LLM wrote it and you reviewed it, that's not vibe coding, it's software development."</p>
+    </div>
+  </div>
+  <div class="fragment" style="margin-top: 20px; text-align: center">
+    <p style="font-size: 1em; color: var(--accent)"><strong>Our approach: govern the infra, let developers vibe.</strong></p>
+    <p style="font-size: 0.8em; color: #aaa; margin-top: 6px">The gateway + skills + scoped tools mean even "Accept All" stays safe.</p>
+  </div>
+  <aside class="notes">
+    This is the core tension the audience feels every day.
+    Karpathy represents the developer desire: just let me build fast.
+    Willison represents the engineering discipline: production code needs review.
+    Our 4-layer approach resolves this: you CAN vibe code because the infrastructure enforces safety.
+    Even if a developer "Accept All"s, the gateway blocks sensitive data, MCP tools are scoped, and skills encode standards.
+  </aside>
+</section>
+
+<!-- SLIDE 25d: ZERO TRUST FOR AI -->
+<section>
+  <h2>Zero Trust for AI</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">Microsoft, March 19, 2026</p>
+  <div class="quote" style="margin-bottom: 20px">
+    "Overprivileged agents can act like <strong style="color: var(--accent)">double agents</strong> — working against the very outcomes they were built to support."
+  </div>
+  <div class="three-col fragment" style="font-size: 0.75em">
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="color: var(--accent); font-weight: bold">Verify explicitly</p>
+      <p style="color: #aaa; font-size: 0.9em; margin-top: 6px">Evaluate identity + behavior of agents continuously</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="color: var(--accent); font-weight: bold">Least privilege</p>
+      <p style="color: #aaa; font-size: 0.9em; margin-top: 6px">Restrict access to models, prompts, plugins, data</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="color: var(--accent); font-weight: bold">Assume breach</p>
+      <p style="color: #aaa; font-size: 0.9em; margin-top: 6px">Resilient to prompt injection + data poisoning</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.85em; color: #aaa; margin-top: 20px; text-align: center">
+    Sound familiar? <strong style="color: #fff">That's exactly what our 4 layers do.</strong>
+  </p>
+  <aside class="notes">
+    Microsoft published this 3 weeks ago. 700+ security controls across 33 functional swim lanes.
+    The three principles map directly to our architecture:
+    - Verify explicitly = OAuth per-user identity (Layer 2)
+    - Least privilege = scoped MCP tools + readOnlyHint (Layer 2) + skills (Layer 3)
+    - Assume breach = DLP at firewall + gateway (Layer 1) + human approval gates (Layer 4)
+    We didn't design our system based on this framework — but it validates our approach.
+  </aside>
+</section>
+
+<!-- SLIDE 26: MACHINE ACCOUNTS -->
+<section>
+  <h2>🦞 Machine Accounts <span class="tag">WIP</span></h2>
+  <p style="color: #aaa; margin-bottom: 16px">Like CICD runners — minimal IAM, maximum safety</p>
+  <div class="two-col">
+    <div>
+      <p style="font-size: 0.85em; color: var(--accent)">CICD Runner analogy</p>
+      <ul style="font-size: 0.8em">
+        <li>Minimal IAM permissions</li>
+        <li>No long-lived credentials</li>
+        <li> Ephemeral tokens</li>
+        <li>Network isolation + sandboxing</li>
+        <li>Artifact scanning</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size: 0.85em; color: var(--accent)">Machine agents get</p>
+      <ul style="font-size: 0.8em">
+        <li>Mostly <strong>read-only</strong> access</li>
+        <li>Prod access only for specific ops</li>
+        <li>Firewall rules apply</li>
+        <li>Sandboxed execution</li>
+        <li>Human approval for risky ops</li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top: 16px">
+    <p style="font-size: 0.8em">🔄 Agent works 24/7 → but every action is logged, rate-limited, and controlled</p>
+  </div>
+</section>
+
+<!-- SLIDE 27: USE CASES -->
+<section>
+  <h2>🦞 What Machine Agents Could Do <span class="tag">WIP</span></h2>
+  <div class="three-col" style="font-size: 0.7em">
+    <div class="highlight-box fragment">
+      <p style="font-size: 0.9em"><strong>🛠️ IT Support Bot</strong></p>
+      <p style="font-size: 0.75em; color: #aaa; margin: 8px 0">Triages everything including web search / browsing vendor status pages</p>
+      <p style="font-size: 0.7em; color: #888">DownDetector.com integration for SaaS outage detection</p>
+    </div>
+    <div class="highlight-box fragment">
+      <p style="font-size: 0.9em"><strong>💬 CS-Engineering</strong></p>
+      <p style="font-size: 0.75em; color: #aaa; margin: 8px 0">Delegates customer technical issues with same MCP/skills as software engineer</p>
+      <p style="font-size: 0.7em; color: #888">Accurate prioritization/assignment to sub-teams</p>
+    </div>
+    <div class="highlight-box fragment">
+      <p style="font-size: 0.9em"><strong>📊 SIEM Triaging</strong></p>
+      <p style="font-size: 0.75em; color: #aaa; margin: 8px 0">24/7 alert investigation</p>
+      <p style="font-size: 0.7em; color: #888">Query threat intel, check similar alerts, suggest action</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 16px">
+    <strong>Goal:</strong> Automate all boring ops → software engineers focus on building faster in parallel
+  </p>
+</section>
+
+<!-- SLIDE 28: KEY TAKEAWAYS -->
+<section>
+  <h2>Key Takeaways</h2>
+  <p style="color: #aaa; margin-bottom: 16px">Many "AI issues" were not caused by AI — only amplified.</p>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+    <div class="highlight-box fragment">
+      <strong>Layer 1: LLM Gateway</strong> — Solves <em>shadow IT</em> + visibility of SaaS/vendor usage
+    </div>
+    <div class="highlight-box fragment">
+      <strong>Layer 2: MCP</strong> — Solves <em>desktop vs SaaS</em> management + "do not share accounts" issue
+    </div>
+    <div class="highlight-box fragment">
+      <strong>Layer 3: Skills</strong> — Literally SOPs — often missing in ops teams, only existed via human-to-human coaching
+    </div>
+    <div class="highlight-box fragment">
+      <strong>Layer 4: 🦞 Machine Agents</strong> — Standardize and automate ops with AI agents <span class="tag">WIP — Exploring</span>
+    </div>
+  </div>
+  <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 20px">
+    <strong>Automate boring ops → software engineers focus on building faster</strong>
+  </p>
+</section>
+
+<!-- SLIDE 29: CLOSING + THANK YOU -->
+<section class="center" data-background-gradient="radial-gradient(ellipse at 50% 50%, #1a0a18 0%, #000 70%)">
+  <p style="font-size: 1.1em; color: #ddd; line-height: 1.6">
+    "The question isn't whether your developers will use AI.<br>
+    <strong style="color: var(--accent); font-size: 1.2em">They already are.</strong><br>
+    <span style="font-size: 0.8em; color: #aaa">The question is whether you can see what they're sending."</span>
+  </p>
+  <p style="margin-top: 40px; color: #aaa; font-size: 0.9em">
+    Gabriel Koo & Rakshit Jain<br>
+    <span style="font-size: 0.7em">Bowtie 🎀</span>
+  </p>
+  <p style="margin-top: 24px; font-size: 0.7em; color: #666">
+    github.com/gabrielkoo/agentcon-2026-hk-team-wide-vibe-coding<br>
+    <span style="font-size: 1em; color: var(--accent); margin-top: 8px; display: inline-block">Q&A ↓</span>
+  </p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/search/search.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js?v=5"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    plugins: [RevealHighlight, RevealNotes, RevealSearch],
+    width: 1024,
+    height: 700,
+    center: true,
+    transition: 'fade',
+    navigationMode: 'linear',
+    slideNumber: 'c/t',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade'
+  });
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      primaryColor: '#FF0068',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#FF0068',
+      lineColor: '#888',
+      secondaryColor: '#191357',
+      tertiaryColor: '#1a1a2e'
+    }
+  });
+  Reveal.on('ready', () => mermaid.run());
+  Reveal.on('slidechanged', () => mermaid.run());
+</script>
+</body>
+</html>
