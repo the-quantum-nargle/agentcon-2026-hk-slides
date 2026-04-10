@@ -75,10 +75,24 @@
       padding: 8px 12px;
       border-radius: 4px;
     }
+    .slide-footer {
+      position: fixed;
+      bottom: 12px;
+      left: 16px;
+      font-size: 10px;
+      color: #555;
+      line-height: 1.5;
+      z-index: 100;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
 <div class="reveal">
+<div class="slide-footer">
+  Empower Team-Wide Vibe Coding with LLM Gateway and Security-First MCPs<br>
+  Gabriel Koo · Rakshit Jain
+</div>
 <div class="slides">
 
 <!-- SLIDE 1: TITLE -->
@@ -502,7 +516,6 @@
       <div style="background: #1a1a2e; border: 1px solid #555; border-radius: 8px; padding: 6px 12px; text-align: center">☁️ Vertex AI</div>
       <div style="background: #1a1a2e; border: 1px solid #555; border-radius: 8px; padding: 6px 12px; text-align: center">☁️ AWS Bedrock</div>
       <div style="background: #1a1a2e; border: 1px solid #555; border-radius: 8px; padding: 6px 12px; text-align: center">☁️ X.ai</div>
-      <div style="background: #1a1a2e; border: 1px solid #555; border-radius: 8px; padding: 6px 12px; text-align: center">☁️ DeepSeek</div>
     </div>
   </div>
 </section>
@@ -797,7 +810,7 @@ flowchart LR
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.7em">
     <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
       <span style="font-size: 1.1em">🔌</span>
-      <div><strong>Bowtie API</strong> <span style="color: #aaa">— OAuth + Cognito, query live prod data as yourself; same token expiry as the web app</span></div>
+      <div><strong>Bowtie API</strong> <span style="color: #aaa">— OAuth + Amazon Cognito, query live prod data as yourself; same token expiry as the web app</span></div>
     </div>
     <div class="highlight-box fragment" style="padding: 8px 14px; display: flex; align-items: center; gap: 10px">
       <span style="font-size: 1.1em">📊</span>
@@ -877,6 +890,57 @@ flowchart LR
     Right side: CS uses Zendesk + FAQ + VHIS to triage tickets with product knowledge. Product and Underwriting query Metabase and update Notion specs.
     The key: everyone uses the same auth model, same gateway, same governance. The growth from 3 to 50+ happened because we removed friction.
   </aside>
+</section>
+
+<!-- SLIDE: OAUTH MCP WRAPPER — HOW IT WORKS -->
+<section>
+  <h2>Wrapping Bowtie API with OAuth MCP</h2>
+  <p style="color: #aaa; font-size: 0.8em; margin-bottom: 16px">Existing Cognito-backed API → MCP HTTP server with full OAuth 2.0</p>
+
+  <!-- Diagram -->
+  <div style="display: flex; align-items: center; justify-content: center; gap: 0; margin: 20px 0; font-size: 0.65em">
+    <div style="background: #1a1a2e; border: 2px solid #888; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 110px">
+      <div style="font-size: 1.3em">🤖</div>
+      <strong>AI Agent</strong><br><span style="color: #aaa; font-size: 0.85em">Claude Code / Cursor</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #2a1045; border: 2px solid var(--accent); border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 150px">
+      <div style="font-size: 1.3em">🔐</div>
+      <strong style="color: var(--accent)">OAuth MCP Wrapper</strong><br>
+      <span style="color: #aaa; font-size: 0.85em">type: HTTP + OAuth 2.0<br>Authorization Code + PKCE</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #1a2a1a; border: 2px solid #0f0; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 120px">
+      <div style="font-size: 1.3em">🔑</div>
+      <strong style="color: #0f0">Amazon Cognito</strong><br><span style="color: #aaa; font-size: 0.85em">User Pool + JWT</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #1a1a2e; border: 2px solid #555; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 110px">
+      <div style="font-size: 1.3em">🏥</div>
+      <strong>Bowtie API</strong><br><span style="color: #aaa; font-size: 0.85em">Existing endpoints</span>
+    </div>
+  </div>
+
+  <div class="two-col" style="font-size: 0.75em; margin-top: 14px">
+    <div class="highlight-box fragment" style="padding: 10px 14px">
+      <p style="color: var(--accent); font-weight: bold">How it works</p>
+      <ol style="margin: 6px 0 0 16px; color: #aaa; line-height: 1.8">
+        <li>Agent discovers OAuth metadata via <code>.well-known</code></li>
+        <li>User logs in via Cognito (browser popup)</li>
+        <li>Wrapper receives user's JWT, forwards to Bowtie API</li>
+        <li>API sees the real user — not a shared service account</li>
+      </ol>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 14px">
+      <p style="color: var(--accent); font-weight: bold">Why this is powerful</p>
+      <ul style="margin: 6px 0 0 16px; color: #aaa; line-height: 1.8">
+        <li><strong style="color: #ccc">Zero API changes</strong> — wraps existing endpoints</li>
+        <li><strong style="color: #ccc">Per-user identity</strong> — agent acts as the user</li>
+        <li><strong style="color: #ccc">Token lifecycle</strong> — same expiry as web app</li>
+        <li><strong style="color: #ccc">MCP spec compliant</strong> — works with any MCP client</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- SLIDE 20: DEMO -->
@@ -1365,6 +1429,12 @@ flowchart LR
   <p style="font-size: 1.1em; color: var(--accent); margin-top: 20px; font-weight: bold">
     Q&A — Talk with us off the stage!
   </p>
+</section>
+
+<!-- SLIDE: AWS UG HK -->
+<section class="center">
+  <p style="font-size: 0.9em; color: #aaa; margin-bottom: 16px">Join more AWS User Group Hong Kong events 👇</p>
+  <img src="img/aws-ug-hk-banner.jpeg" style="max-width: 700px; border-radius: 12px; border: 1px solid #333">
 </section>
 
 </div>
