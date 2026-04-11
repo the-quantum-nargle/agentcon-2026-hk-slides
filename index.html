@@ -156,6 +156,14 @@
       </div>
     </div>
   </div>
+  <aside class="notes">
+    - This is the only accurate pie chart you'll see today
+    - 35% acronyms — if you play bingo you'll run out of squares
+    - Supply chain horror stories — yes plural, it keeps happening
+    - Live demo — we rehearsed it 3 times and it worked twice, so odds are good
+    - 15% actual takeaways — honestly a generous estimate
+    - 5% Cantonese — Gabriel's contribution to cultural immersion
+  </aside>
 </section>
 
 <!-- SLIDE 2.5: ROADMAP PREVIEW -->
@@ -243,17 +251,16 @@
   </div>
 
   <aside class="notes">
-    This slide is about the technology adoption curve applied to AI tools at Bowtie.
+    The "adoption problem" is: giving people access to AI tools doesn't mean they'll use them well — or at all.
+    This was true with Copilot in 2022 and it's still true in 2026 with agents, MCPs, skills.
+    The tools got more powerful, but the human adoption gap stayed the same.
+
 
     The bar breaks down into three groups:
     - 10% Champions — the early adopters who figured it out themselves. At Bowtie, that was 3 engineers who started using AI seriously.
     - 60% Majority — willing but waiting. They need it to be easy, safe, and clearly endorsed.
     - 30% Laggards — skeptical or resistant, won't adopt unless it's the default path.
-
-    The "adoption problem" is: giving people access to AI tools doesn't mean they'll use them well — or at all.
-    This was true with Copilot in 2022 and it's still true in 2026 with agents, MCPs, skills.
-    The tools got more powerful, but the human adoption gap stayed the same.
-
+    
     The punchline: "Make the safe path the easy path."
     Don't mandate usage — make the governed gateway easier than personal keys, and champions will pull the majority forward organically.
 
@@ -950,6 +957,57 @@ flowchart LR
   <p style="color: #aaa">"Build Skills, Not Agents"</p>
 </section>
 
+<!-- SLIDE 21b: WHAT IS A SKILL? -->
+<section>
+  <h2>What Is a Skill?</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">A portable package of knowledge, procedures, and code your agent loads on demand</p>
+  <div style="display: flex; align-items: flex-start; gap: 24px">
+    <div style="flex: 1">
+      <div class="highlight-box fragment" style="padding: 10px 16px; margin-bottom: 8px">
+        <p style="font-size: 0.8em"><strong style="color: var(--accent)">Instructions + executable code</strong></p>
+        <p style="font-size: 0.7em; color: #aaa; margin-top: 4px">A <code>SKILL.md</code> with procedures and guardrails, plus optional <strong style="color: #ccc">scripts/</strong> (Python, Bash, JS), <strong style="color: #ccc">references/</strong>, and <strong style="color: #ccc">assets/</strong>.</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 10px 16px; margin-bottom: 8px">
+        <p style="font-size: 0.8em"><strong style="color: var(--accent)">3-stage progressive disclosure</strong></p>
+        <p style="font-size: 0.7em; color: #aaa; margin-top: 4px"><strong style="color: #ccc">1.</strong> Description (~100 tokens, always loaded) → <strong style="color: #ccc">2.</strong> Full instructions (on activation) → <strong style="color: #ccc">3.</strong> Scripts &amp; references (only when needed)</p>
+      </div>
+      <div class="highlight-box fragment" style="padding: 10px 16px">
+        <p style="font-size: 0.8em"><strong style="color: var(--accent)">Portable across 9+ agents</strong></p>
+        <p style="font-size: 0.7em; color: #aaa; margin-top: 4px">Same skill works in Claude Code, Copilot, Cursor, Codex, Kiro, Goose, Amp, and more. Open standard — write once, run everywhere.</p>
+      </div>
+    </div>
+    <div class="fragment" style="flex: 0.85; background: #1a1a2e; border: 1px solid #333; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 0.5em; line-height: 1.5; color: #ccc; white-space: pre"><span style="color: #888">api-investigation/</span>
+├── <span style="color: var(--accent)">SKILL.md</span>
+│   <span style="color: #888">---</span>
+│   name: api-investigation
+│   description: Investigate API
+│     issues using logs &amp; metrics
+│   <span style="color: #888">---</span>
+│   ## Steps
+│   1. Check error rates
+│   2. Pull CloudWatch logs
+│   3. Cross-ref deploy history
+│   ## Guardrails
+│   - Read-only / Escalate if P0
+├── <span style="color: #f59e0b">scripts/</span>
+│   └── fetch_metrics.py
+├── <span style="color: #60a5fa">references/</span>
+│   └── runbook.md
+└── <span style="color: #10b981">assets/</span>
+    └── alert_template.json</div>
+  </div>
+  <aside class="notes">
+    TALKING POINTS:
+    - "CLAUDE.md is your employee handbook — always loaded. A Skill is a specific SOP you pull off the shelf when you need it."
+    - "But skills aren't just markdown. They can bundle executable scripts — Python, Bash, JS — that run deterministically alongside the LLM's reasoning."
+    - "Think: the LLM decides WHEN to investigate, the script deterministically FETCHES the metrics. Best of both worlds."
+    - "Progressive disclosure is key — you can have 50+ skills installed and only ~100 tokens per skill are loaded at startup. Full instructions + scripts load only when relevant."
+    - "Oct 2025: Claude Code ships SKILL.md. Within 2 months, every major coding agent adopted the format. 9 agents now support it."
+    - "73K stars on the Anthropic skills repo. 3,700+ community skills. This is an ecosystem now, not a feature."
+    - "It's an open standard — agentskills.io has the spec. Microsoft, Anthropic, GitHub all support it."
+  </aside>
+</section>
+
 <!-- SLIDE 22: THE COMPUTING ANALOGY -->
 <section>
   <h2>The Computing Analogy</h2>
@@ -1021,7 +1079,10 @@ flowchart LR
   </div>
   <aside class="notes">
     TALKING POINTS:
-    - TAX ANALOGY: "Who do you want doing your taxes? A 300 IQ genius who's never seen a tax form, or an experienced tax professional?"
+    
+    This also brings me to an philosophical question, 
+    what do you do, when intelligence is a commodity? 
+
     - "In 2026, the capability gap between models shrank. GPT-5.4 vs Claude Opus 4.6 vs Gemini 3.1 — they're all smart enough. The differentiation is skills."
     - FUNNY: "It's like hiring the world's smartest person and not giving them a laptop. Smart, but useless without tools and process."
     - "Fortune 100 companies building enterprise skill libraries. This is a real trend, not a toy."
