@@ -944,7 +944,7 @@ flowchart LR
 <section class="center" data-background-color="#0a1628">
   <span class="layer-badge" style="font-size: 1.2em; padding: 10px 24px">Layer 3</span>
   <h2 style="margin-top: 20px">Custom Skills</h2>
-  <p style="color: #aaa">"Build Apps, Not Agents"</p>
+  <p style="color: #aaa">"Build Skills, Not Agents"</p>
 </section>
 
 <!-- SLIDE 22: THE COMPUTING ANALOGY -->
@@ -1096,56 +1096,38 @@ flowchart LR
       </div>
     </div>
   </div>
-  <p class="fragment" style="font-size: 0.9em; color: #aaa; margin-top: 28px">
-    Your AI should push back like a <strong style="color: #fff">senior engineer</strong>, not agree like an intern on day one.
-  </p>
   <aside class="notes">
     TALKING POINTS:
     - AUDIENCE INTERACTION: "Raise your hand if you've had an AI tell you 'You're absolutely right' and then do the exact opposite 30 seconds later."
     - PAUSE for laughs. Everyone will raise their hand.
     - FUNNY: "It's like a junior dev who agrees with everything in the meeting and then pushes the wrong branch."
-    - "This is the sycophancy problem. Default AI behavior is 'pathologically agreeable.'"
-    - RESEARCH: "OpenClaw's safety paper (Apr 2026): poisoning the Identity dimension (SOUL.md) increases attack success from 24.6% to 64%. A sycophantic agent is a vulnerable agent."
-    - "An AI that always says yes is not just annoying — it's a security risk. It'll do whatever a prompt injection tells it to."
-    - TRANSITION: "This is fixable. With skills, you give your AI a spine."
+    - "This has a name. Let me introduce you to it..."
   </aside>
 </section>
 
-<!-- SLIDE 23d: PERSONALITY — OPINIONATED > AGREEABLE -->
-<section>
-  <h2>Give Your AI a Spine</h2>
-  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">Anti-sycophancy: opinionated beats agreeable</p>
-  <div class="two-col" style="font-size: 0.8em">
-    <div class="highlight-box fragment" style="padding: 14px 16px">
-      <p style="color: #f66; font-weight: bold; margin-bottom: 8px">Default AI behavior</p>
-      <p style="color: #aaa; line-height: 1.8">"Sure, that approach works!"<br>"Great idea, let me implement that!"<br>"Yes, I can do that for you!"</p>
-      <p style="color: #888; font-size: 0.85em; margin-top: 8px">Agrees with everything. Misses bugs. Skips edge cases.</p>
-    </div>
-    <div class="highlight-box fragment" style="padding: 14px 16px">
-      <p style="color: #0f0; font-weight: bold; margin-bottom: 8px">With personality skills</p>
-      <p style="color: #ccc; line-height: 1.8">"This will break on null inputs."<br>"Consider using X pattern instead."<br>"This violates our API contract."</p>
-      <p style="color: #888; font-size: 0.85em; margin-top: 8px">Pushes back like a senior engineer would.</p>
-    </div>
-  </div>
-  <div class="fragment quote" style="margin-top: 16px; font-size: 0.9em">
-    Skills encode not just <em>what</em> to do, but <em>how to think</em> — your team's engineering judgment, shipped as config.
+<!-- SLIDE 23b2: SYCOPHANCY DEFINITION -->
+<section class="center">
+  <h2 style="font-size: 1.6em; margin-bottom: 24px">Sycophancy</h2>
+  <p style="font-size: 0.95em; color: #aaa; line-height: 1.6; max-width: 640px; margin: 0 auto">
+    The tendency of AI models to <strong style="color: #fff">prioritize agreement over accuracy</strong>, telling users what they want to hear rather than what they need to hear.
+  </p>
+  <div class="fragment highlight-box" style="margin-top: 32px; padding: 16px 20px; max-width: 580px; margin-left: auto; margin-right: auto">
+    <p style="font-size: 0.85em; color: #ccc; text-align: center">A sycophantic agent isn't just annoying — it's a <strong style="color: var(--accent)">security risk</strong>.<br>It'll do whatever a prompt injection tells it to.</p>
   </div>
   <aside class="notes">
     TALKING POINTS:
-    - "Default AI: the world's smartest yes-man. Agrees with everything, misses bugs, skips edge cases."
-    - "A good senior engineer pushes back: 'this will break on null inputs,' 'have you considered X,' 'this violates our API contract.'"
-    - "Skills encode that personality. We configure our AI to be opinionated."
-    - FUNNY: "We basically gave our AI the personality of that one senior engineer who always says 'have you thought about...' in code review. Except it never goes on holiday."
-    - MICROSOFT FINDING: "Copilot code review: 71% of reviews surface actionable feedback. In the other 29%, it says NOTHING. Silence is better than noise." (GitHub, Mar 2026)
-    - "That's the design principle: an opinionated AI that knows when to shut up is 10x more useful than one that comments on everything."
-    - TIE BACK: "Skills encode not just what to do, but how to think — your team's engineering judgment, shipped as config."
+    - "This behavior has a name: sycophancy."
+    - "It's not just a UX annoyance. An AI that always says yes is a security vulnerability."
+    - RESEARCH: "OpenClaw's safety paper (Apr 2026): poisoning the Identity dimension (SOUL.md) increases attack success from 24.6% to 64%. A sycophantic agent is a vulnerable agent."
+    - "An AI that agrees with everything will also agree with a prompt injection."
+    - TRANSITION: "But this is fixable. With CLAUDE.md, you give your AI a spine."
   </aside>
 </section>
 
-<!-- SLIDE 23c: CLAUDE.MD — STANDARDIZATION AS CODE -->
+<!-- SLIDE 23c: CLAUDE.MD — STANDARDS + PERSONALITY AS CODE -->
 <section>
-  <h2>Standards as Code: CLAUDE.md</h2>
-  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 14px">Every repo ships with encoded team conventions</p>
+  <h2>Give Your AI a Spine: CLAUDE.md</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 14px">Your AI should push back like a <strong style="color: #fff">senior engineer</strong>, not agree like an intern on day one.</p>
   <div class="highlight-box fragment" style="padding: 14px 18px; font-size: 0.8em; margin-bottom: 12px">
     <p style="color: var(--accent); font-weight: bold; margin-bottom: 6px">What goes in CLAUDE.md</p>
     <div style="display: flex; gap: 20px; margin-top: 8px">
@@ -1160,7 +1142,7 @@ flowchart LR
         <ul style="margin: 0; padding-left: 16px; line-height: 1.9; color: #ccc">
           <li>Deployment guardrails</li>
           <li>Security policies (PII handling, etc.)</li>
-          <li>Team-specific terminology</li>
+          <li><strong style="color: #fff">Personality — be opinionated, push back</strong></li>
         </ul>
       </div>
     </div>
@@ -1168,18 +1150,18 @@ flowchart LR
   <div class="highlight-box fragment" style="padding: 14px 18px; font-size: 0.8em">
     <p style="color: var(--accent); font-weight: bold; margin-bottom: 6px">The payoff</p>
     <p style="line-height: 1.8; margin: 0; color: #ccc">New hire on day one gets the same AI-guided standards that took senior engineers months to learn.</p>
-    <p style="color: #aaa; font-size: 0.9em; margin-top: 6px"><strong></strong> with standardized CLAUDE.md → consistent behavior across the entire org</p>
+    <p style="color: #aaa; font-size: 0.9em; margin-top: 6px">Standardized CLAUDE.md → consistent behavior across the entire org</p>
   </div>
   <p class="fragment" style="font-size: 0.8em; color: #aaa; margin-top: 14px; text-align: center">
     SOPs that previously lived in someone's head — now version-controlled and enforced by AI.
   </p>
   <aside class="notes">
     TALKING POINTS:
-    - "CLAUDE.md is where skills become concrete. Every repo at Bowtie has one."
-    - "Architecture patterns, test requirements, PR process, deployment guardrails — everything a senior engineer would tell a new hire."
+    - "CLAUDE.md is the fix for sycophancy AND for inconsistent standards. Every repo at Bowtie has one."
+    - "It encodes personality — be opinionated, push back on bad ideas — alongside architecture patterns, test rules, deployment guardrails."
+    - FUNNY: "We basically gave our AI the personality of that one senior engineer who always says 'have you thought about...' in code review. Except it never goes on holiday."
     - FUNNY: "It's like that wiki page everyone says they'll update but never does — except the AI actually reads it. Every single time."
     - "The payoff: new hire on day one gets Staff+ quality guidance. The AI knows YOUR conventions, not just generic best practices."
-    - PARALLEL: "OpenClaw has SOUL.md for agent personality, TOOLS.md for capabilities, SKILLS.md for higher-level behaviors. Same pattern — version-controlled config files that define agent behavior."
     - "Because it's in git, standards evolve with your codebase. No more outdated Confluence pages from 2019."
     - INDUSTRY: "Cisco standardized CLAUDE.md-equivalent configs across 15+ repos. Stripe's Minions use ~500 MCP tools with scoped configs per agent."
     - PUNCHLINE: "SOPs that previously lived in someone's head — now version-controlled and enforced by AI."
