@@ -1160,6 +1160,42 @@ flowchart LR
   </aside>
 </section>
 
+<!-- SLIDE 24b: VIBE CODING — THE ENTERPRISE NUMBERS -->
+<section>
+  <h2>Vibe Coding Went Enterprise</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">This isn't early adopters anymore</p>
+  <div class="three-col" style="font-size: 0.75em">
+    <div class="highlight-box fragment" style="padding: 14px; text-align: center">
+      <p class="stat" style="font-size: 2em; margin-bottom: 4px">87%</p>
+      <p style="color: #aaa">of Fortune 500 use AI coding tools in production</p>
+      <p style="font-size: 0.8em; color: #555; margin-top: 6px">RunAICode, Feb 2026</p>
+    </div>
+    <div class="highlight-box fragment" style="padding: 14px; text-align: center">
+      <p class="stat" style="font-size: 2em; margin-bottom: 4px">76%</p>
+      <p style="color: #aaa">of orgs have ungoverned AI code in production</p>
+      <p style="font-size: 0.8em; color: #555; margin-top: 6px">Digital Applied, Mar 2026</p>
+    </div>
+    <div class="highlight-box fragment" style="padding: 14px; text-align: center">
+      <p class="stat" style="font-size: 2em; margin-bottom: 4px">35–40%</p>
+      <p style="color: #aaa">reduction in time-to-first-commit with AI workflows</p>
+      <p style="font-size: 0.8em; color: #555; margin-top: 6px">Kalvium Labs, 200+ engineers</p>
+    </div>
+  </div>
+  <div class="highlight-box fragment" style="margin-top: 16px; padding: 12px 18px">
+    <p style="font-size: 0.85em; text-align: center">
+      The productivity gains are real. The governance gap is also real.<br>
+      <strong style="color: var(--accent)">That's why you need the 3 layers.</strong>
+    </p>
+  </div>
+  <aside class="notes">
+    87% of Fortune 500 now use AI coding tools in production — not piloting, actually shipping. But 76% have ungoverned AI code running in prod.
+    Kalvium Labs (200+ engineers) measured 35-40% faster time-to-first-commit. Senior engineers get 40-50% productivity gains, juniors get 15-25%.
+    AI code review alone prevents 2-3 production bugs per week — that's 8-24 hours saved in prevented incident response.
+    But here's the flip side: 40% of AI-generated code embeds potential security vulnerabilities. And 1 in 8 enterprise breaches are now linked to AI-generated code.
+    The productivity story is compelling. The governance story is terrifying. We need both in the same conversation.
+  </aside>
+</section>
+
 <!-- SLIDE 25: THE VIBE CODING TENSION -->
 <section>
   <h2>The Vibe Coding Tension</h2>
@@ -1276,36 +1312,98 @@ flowchart LR
   </aside>
 </section>
 
-<!-- SLIDE 27b: WHAT'S NEXT -->
+<!-- SLIDE 27b: AGENTS ARE ALREADY SHIPPING PRODUCTION CODE -->
 <section>
-  <h2>What's Next <span class="tag">WIP</span></h2>
-  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 20px">The same 3 layers — just running without a human at the keyboard</p>
-  <div class="two-col" style="font-size: 0.8em">
-    <div class="highlight-box fragment" style="padding: 14px 18px">
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">Already happening</p>
-      <ul style="margin: 0 0 0 16px; color: #aaa; line-height: 1.8">
-        <li>Dependabot has opened autonomous PRs for years</li>
-        <li>As of April 7 — <strong style="color: #ccc">alerts assignable to AI agents</strong></li>
-        <li>Not just version bumps: vulnerability fixes, code adaptation</li>
-      </ul>
+  <h2>Agents Are Already Shipping Code</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">This isn't hypothetical — it's happening at the biggest companies in tech</p>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.75em">
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <strong style="color: var(--accent); min-width: 120px">Stripe</strong>
+      <span style="color: #ccc"><strong style="color: #fff">1,300 PRs/week</strong> merged with zero human-written code. Engineers review everything, no human types.</span>
     </div>
-    <div class="highlight-box fragment" style="padding: 14px 18px">
-      <p style="color: var(--accent); font-weight: bold; margin-bottom: 8px">Where we're headed</p>
-      <ul style="margin: 0 0 0 16px; color: #aaa; line-height: 1.8">
-        <li>Open-source agent runtimes running 24/7 on your infra</li>
-        <li>Same gateway, same OAuth, same skills</li>
-        <li>Human approval gates for anything risky</li>
-      </ul>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <strong style="color: var(--accent); min-width: 120px">OpenAI Harness</strong>
+      <span style="color: #ccc">7 engineers, <strong style="color: #fff">~1M lines of code</strong>, 0 manually written, 3.5 PRs/engineer/day for 5 months</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <strong style="color: var(--accent); min-width: 120px">GitHub</strong>
+      <span style="color: #ccc"><strong style="color: #fff">60M Copilot code reviews</strong> &mdash; 1 in 5 PRs on GitHub now reviewed by AI</span>
+    </div>
+    <div class="highlight-box fragment" style="padding: 10px 16px; display: flex; align-items: center; gap: 14px">
+      <strong style="color: var(--accent); min-width: 120px">MSR 2026 Study</strong>
+      <span style="color: #ccc">932K agent PRs analyzed. <strong style="color: #fff">55% merged without any revision.</strong> Agent PRs = 10% of all GitHub commits</span>
     </div>
   </div>
-  <p class="fragment" style="font-size: 0.85em; color: #ccc; margin-top: 20px; text-align: center">
-    Machine agents aren't a new system. <strong style="color: var(--accent)">They inherit the governance you already built.</strong>
+  <p class="fragment" style="font-size: 0.85em; color: #ccc; margin-top: 14px; text-align: center">
+    The pattern: <strong style="color: var(--accent)">agents write, humans review.</strong> Sound familiar?
   </p>
   <aside class="notes">
-    This is our forward-looking direction. We're exploring open-source agent runtimes (like OpenClaw — 350K+ GitHub stars, MIT licensed, self-hosted) that can run 24/7 on our infrastructure.
-    The key insight: autonomous agents aren't a separate architecture. They reuse the same gateway for LLM calls, the same OAuth for tool access, the same skills for behavior. The only difference is there's no human at the keyboard.
-    GitHub just announced Dependabot alerts can be assigned to AI coding agents — Claude, Copilot, Codex. The pattern is expanding from version bumps to actual code changes.
-    We're exploring this for CS-Engineering bridge bots, IT support, and SIEM triaging — all behind the same 3-layer governance.
+    Stripe's "Minions" — forked from Block's Goose agent framework, ~500 MCP tools, sandboxed on AWS EC2 devboxes. 30% week-over-week growth.
+    OpenAI's Harness Engineering team: the most extreme documented case. Codex agents run 6+ hours autonomously per task. Agent-to-agent code review eliminates human bottleneck.
+    GitHub: 12,000+ orgs now run Copilot code review on every PR automatically. WEX saw ~30% more code shipped after making it default.
+    MSR 2026 Mining Challenge dataset: 932K agent PRs across 116K repos. Codex has 83% acceptance rate, Claude 66%.
+    The key: all of these have human review as the safety net. That's our model too — layers 1-3 provide the governance, humans stay in the loop.
+  </aside>
+</section>
+
+<!-- SLIDE 27c: 24/7 AGENT — SAME GOVERNANCE -->
+<section>
+  <h2>The 24/7 Agent</h2>
+  <p style="color: #aaa; font-size: 0.85em; margin-bottom: 16px">Same 3 layers — just running without a human at the keyboard</p>
+
+  <!-- Flow diagram -->
+  <div style="display: flex; align-items: center; justify-content: center; gap: 0; margin: 20px 0; font-size: 0.65em">
+    <div style="background: #1a1a2e; border: 2px solid #888; border-radius: 10px; padding: 12px 14px; text-align: center; min-width: 100px">
+      <div style="font-size: 1.3em">⚡</div>
+      <strong>Trigger</strong><br><span style="color: #aaa; font-size: 0.85em">Slack msg / cron /<br>GitHub alert</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #2a1045; border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; text-align: center; min-width: 110px">
+      <div style="font-size: 1.3em">🤖</div>
+      <strong style="color: var(--accent)">Agent Runtime</strong><br><span style="color: #aaa; font-size: 0.85em">24/7 on your infra</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #2a1045; border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; text-align: center; min-width: 160px">
+      <div style="font-size: 1.3em">🔒</div>
+      <strong style="color: var(--accent)">Your 3 Layers</strong><br><span style="color: #aaa; font-size: 0.85em">Gateway · MCP · Skills</span>
+    </div>
+    <div style="color: #888; padding: 0 6px; font-size: 1.4em">→</div>
+    <div style="background: #1a1a2e; border: 2px solid #555; border-radius: 10px; padding: 12px 14px; text-align: center; min-width: 100px">
+      <div style="font-size: 1.3em">📝</div>
+      <strong>Output</strong><br><span style="color: #aaa; font-size: 0.85em">PR / Slack reply /<br>Jira update</span>
+    </div>
+  </div>
+
+  <div class="three-col fragment" style="font-size: 0.7em; margin-top: 14px">
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="font-size: 1.6em; margin-bottom: 4px">67%</p>
+      <p style="color: #aaa">of SIEM alerts go <strong style="color: #f66">uninvestigated</strong> every day</p>
+      <p style="color: #0f0; font-size: 0.85em; margin-top: 6px">AI triage: MTTR 4hrs → 20min</p>
+      <p style="font-size: 0.75em; color: #555; margin-top: 4px">D3 Security, 2026</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="font-size: 1.6em; margin-bottom: 4px">200+</p>
+      <p style="color: #aaa">eng hours/month saved by autonomous ops agents</p>
+      <p style="color: #0f0; font-size: 0.85em; margin-top: 6px">Incidents: hours → minutes</p>
+      <p style="font-size: 0.75em; color: #555; margin-top: 4px">NeuBird AI, Apr 2026</p>
+    </div>
+    <div class="highlight-box" style="padding: 10px 14px; text-align: center">
+      <p style="font-size: 1.6em; margin-bottom: 4px">99%</p>
+      <p style="color: #aaa">of security triage automated at Google</p>
+      <p style="color: #0f0; font-size: 0.85em; margin-top: 6px">1M tickets/year, auto-triaged</p>
+      <p style="font-size: 0.75em; color: #555; margin-top: 4px">Caleb Sima, Mar 2026</p>
+    </div>
+  </div>
+
+  <p class="fragment" style="font-size: 0.85em; color: #ccc; margin-top: 16px; text-align: center">
+    If you built layers 1–3 well, the autonomous agent is just a different caller — <strong style="color: var(--accent)">not a new problem to solve.</strong>
+  </p>
+  <aside class="notes">
+    PagerDuty Spring 2026: their SRE Agent is now a "virtual responder" that sits on on-call schedules alongside human engineers. Not assisting — literally replacing a rotation slot.
+    D3 Security: enterprises generate 100K+ SIEM alerts/day, average SOC has 5-10 analysts, 67% of alerts go uninvestigated. AI triage: 100% investigated, MTTR drops from 4-24 hours to under 20 minutes, analyst Tier-1 triage time drops from 60-70% to 5-10% of their shift.
+    NeuBird AI (funded $19.3M): autonomous ops agents save 200+ eng hours/month. Resolve incidents in minutes instead of hours.
+    Google's detection director: 1M security tickets/year, 99% of triage automated — built on 15 years of detection-as-code infrastructure.
+    We're exploring open-source agent runtimes (like OpenClaw — 350K+ GitHub stars, MIT licensed) that can run 24/7 on our infrastructure, connected to the same gateway, MCP tools, and skills. Same governance, no human at the keyboard.
   </aside>
 </section>
 
