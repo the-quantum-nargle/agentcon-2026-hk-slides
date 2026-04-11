@@ -982,10 +982,14 @@ flowchart LR
     <strong style="color: var(--accent)">You don't need to train models to build skills.</strong>
   </p>
   <aside class="notes">
-    This is the key mental model for Layer 3.
-    A handful of companies build processors — Intel, AMD, Apple. A few more build operating systems. But millions of people build applications.
-    Same pattern here: a few companies build foundation models, a few dozen build agent runtimes, but ANYONE can build skills.
-    That's the unlock — non-technical people (finance, legal, CS) are building the most useful skills at Bowtie, because they have the deepest domain expertise.
+    TALKING POINTS:
+    - "A handful of companies build processors — Intel, AMD, Apple. A few more build operating systems. But millions of people build apps."
+    - "Same pattern: a handful build foundation models, a few dozen build runtimes, but ANYONE can build skills."
+    - FUNNY: "You don't need to understand quantum physics to use a calculator. You don't need to train a model to write a skill."
+    - ANTHROPIC REPORT: "Trend 5 — 'Agentic coding expands to new surfaces and users.' Non-engineers creating automations is the fastest-growing segment."
+    - OPENCLAW PARALLEL: "OpenClaw has 3,700+ community skills on ClawHub. SOUL.md for personality, SKILLS.md for capabilities — same pattern as our CLAUDE.md."
+    - "The unlock at Bowtie: non-technical people (finance, legal, CS) writing the MOST useful skills, because they have the deepest domain expertise."
+    - "A developer who writes a tax calculation skill is worse than an accountant who writes one — even with a worse model."
   </aside>
 </section>
 
@@ -1013,9 +1017,14 @@ flowchart LR
     </div>
   </div>
   <aside class="notes">
-    Land the tax pro analogy: raw intelligence isn't the bottleneck anymore. Domain expertise and process knowledge is what matters.
-    Then broaden: Fortune 100 companies are building enterprise skill libraries. And the surprise — non-technical people are writing the most useful skills, because they have the deepest domain expertise.
-    You don't need to understand CPUs to build an app. Same principle here.
+    TALKING POINTS:
+    - TAX ANALOGY: "Who do you want doing your taxes? A 300 IQ genius who's never seen a tax form, or an experienced tax professional?"
+    - "In 2026, the capability gap between models shrank. GPT-5.4 vs Claude Opus 4.6 vs Gemini 3.1 — they're all smart enough. The differentiation is skills."
+    - FUNNY: "It's like hiring the world's smartest person and not giving them a laptop. Smart, but useless without tools and process."
+    - "Fortune 100 companies building enterprise skill libraries. This is a real trend, not a toy."
+    - "One Cursor Automations user: 20-40% reduction in manual review tasks — from skills running on cron, not from a better model." (Digital Applied)
+    - "OpenClaw's ClawHub has 3,700+ community skills. People are building skills for accounting, farming, auto repair — not just coding."
+    - BOWTIE: "Our underwriting team wrote a risk assessment skill. They know more about insurance risk than any model ever will."
   </aside>
 </section>
 
@@ -1049,9 +1058,13 @@ flowchart LR
     Same pattern for <strong>analytics</strong> (PII auto-masked), <strong>code review</strong> (per-repo CLAUDE.md), <strong>ticket triage</strong> (Linear workflows)
   </p>
   <aside class="notes">
-    Tell the story: "You get paged at 11pm. Before skills, you open three tabs, hunt for the right tenant, manually query — 20 minutes.
-    After: you ask the AI. The skill handles auth, scopes to the right tenant, and gives you the answer. Same API, same permissions, just faster."
-    Then broaden: "We applied the same pattern everywhere — analytics with PII redaction, code review with per-repo standards, ticket workflows."
+    TALKING POINTS:
+    - STORY: "You get paged at 11pm. Before skills: open 3 tabs, hunt for the right tenant, manually query — 20 minutes of your life you're not getting back."
+    - "After: you ask the AI. Skill handles auth, scopes to the right tenant. Answer in seconds. Same API, same permissions."
+    - FUNNY: "The AI doesn't complain about being woken up at 11pm either."
+    - "We applied the same pattern everywhere — analytics with auto-PII masking, code review with per-repo CLAUDE.md, Linear ticket triage."
+    - CISCO PARALLEL: "Cisco's Codex integration: cross-repo build optimization across 15+ repos, ~20% reduction in build times, 1,500+ engineering hours saved. Skills + tools at scale."
+    - "Developer completed MCP server project estimated at 10 hours in 17 minutes using OpenClaw + coding sub-agents — 35x speedup. But the skill defined WHAT to build." (Medium, Feb 2026)
   </aside>
 </section>
 
@@ -1087,10 +1100,14 @@ flowchart LR
     Your AI should push back like a <strong style="color: #fff">senior engineer</strong>, not agree like an intern on day one.
   </p>
   <aside class="notes">
-    Get the audience laughing and nodding. Everyone has experienced this.
-    "Raise your hand if you've had an AI tell you 'You're absolutely right' and then do the exact opposite 30 seconds later."
-    Pause for laughs. Then: "This is the sycophancy problem. And it's fixable — with skills."
-    Transition into the next slide about giving your AI a spine.
+    TALKING POINTS:
+    - AUDIENCE INTERACTION: "Raise your hand if you've had an AI tell you 'You're absolutely right' and then do the exact opposite 30 seconds later."
+    - PAUSE for laughs. Everyone will raise their hand.
+    - FUNNY: "It's like a junior dev who agrees with everything in the meeting and then pushes the wrong branch."
+    - "This is the sycophancy problem. Default AI behavior is 'pathologically agreeable.'"
+    - RESEARCH: "OpenClaw's safety paper (Apr 2026): poisoning the Identity dimension (SOUL.md) increases attack success from 24.6% to 64%. A sycophantic agent is a vulnerable agent."
+    - "An AI that always says yes is not just annoying — it's a security risk. It'll do whatever a prompt injection tells it to."
+    - TRANSITION: "This is fixable. With skills, you give your AI a spine."
   </aside>
 </section>
 
@@ -1114,10 +1131,14 @@ flowchart LR
     Skills encode not just <em>what</em> to do, but <em>how to think</em> — your team's engineering judgment, shipped as config.
   </div>
   <aside class="notes">
-    This is something most teams miss. Default AI behavior is agreeable — it says yes to everything.
-    A good senior engineer pushes back. They say "this will break" or "have you considered X."
-    Skills can encode that personality. We configure our AI to be opinionated: flag violations, suggest alternatives, refuse to skip tests.
-    It's not just process automation — it's encoding engineering judgment.
+    TALKING POINTS:
+    - "Default AI: the world's smartest yes-man. Agrees with everything, misses bugs, skips edge cases."
+    - "A good senior engineer pushes back: 'this will break on null inputs,' 'have you considered X,' 'this violates our API contract.'"
+    - "Skills encode that personality. We configure our AI to be opinionated."
+    - FUNNY: "We basically gave our AI the personality of that one senior engineer who always says 'have you thought about...' in code review. Except it never goes on holiday."
+    - MICROSOFT FINDING: "Copilot code review: 71% of reviews surface actionable feedback. In the other 29%, it says NOTHING. Silence is better than noise." (GitHub, Mar 2026)
+    - "That's the design principle: an opinionated AI that knows when to shut up is 10x more useful than one that comments on everything."
+    - TIE BACK: "Skills encode not just what to do, but how to think — your team's engineering judgment, shipped as config."
   </aside>
 </section>
 
@@ -1153,10 +1174,15 @@ flowchart LR
     SOPs that previously lived in someone's head — now version-controlled and enforced by AI.
   </p>
   <aside class="notes">
-    CLAUDE.md is where skills become concrete. Every repo at Bowtie has one.
-    It encodes architecture patterns, test requirements, PR process, deployment guardrails — everything a senior engineer would tell a new hire.
-    The payoff: a new hire on day one gets Staff+ quality guidance. The AI knows your conventions, not just generic best practices.
-    And because it's version-controlled, standards evolve with your codebase. No more outdated wiki pages.
+    TALKING POINTS:
+    - "CLAUDE.md is where skills become concrete. Every repo at Bowtie has one."
+    - "Architecture patterns, test requirements, PR process, deployment guardrails — everything a senior engineer would tell a new hire."
+    - FUNNY: "It's like that wiki page everyone says they'll update but never does — except the AI actually reads it. Every single time."
+    - "The payoff: new hire on day one gets Staff+ quality guidance. The AI knows YOUR conventions, not just generic best practices."
+    - PARALLEL: "OpenClaw has SOUL.md for agent personality, TOOLS.md for capabilities, SKILLS.md for higher-level behaviors. Same pattern — version-controlled config files that define agent behavior."
+    - "Because it's in git, standards evolve with your codebase. No more outdated Confluence pages from 2019."
+    - INDUSTRY: "Cisco standardized CLAUDE.md-equivalent configs across 15+ repos. Stripe's Minions use ~500 MCP tools with scoped configs per agent."
+    - PUNCHLINE: "SOPs that previously lived in someone's head — now version-controlled and enforced by AI."
   </aside>
 </section>
 
@@ -1188,11 +1214,17 @@ flowchart LR
     </p>
   </div>
   <aside class="notes">
-    87% of Fortune 500 now use AI coding tools in production — not piloting, actually shipping. But 76% have ungoverned AI code running in prod.
-    Kalvium Labs (200+ engineers) measured 35-40% faster time-to-first-commit. Senior engineers get 40-50% productivity gains, juniors get 15-25%.
-    AI code review alone prevents 2-3 production bugs per week — that's 8-24 hours saved in prevented incident response.
-    But here's the flip side: 40% of AI-generated code embeds potential security vulnerabilities. And 1 in 8 enterprise breaches are now linked to AI-generated code.
-    The productivity story is compelling. The governance story is terrifying. We need both in the same conversation.
+    TALKING POINTS:
+    - "87% of Fortune 500 now use AI coding tools in production — not piloting, actually shipping."
+    - "But 76% have ungoverned AI code running in prod. That's 3 out of 4 companies."
+    - "Kalvium Labs, 200+ engineers: 35-40% faster time-to-first-commit. Seniors get 40-50% gains, juniors 15-25%."
+    - "AI code review alone prevents 2-3 production bugs per week — 8-24 hours saved in incident response."
+    - FLIP SIDE: "40% of AI-generated code embeds security vulnerabilities." (Digital Applied)
+    - "1 in 8 enterprise breaches now linked to AI-generated code."
+    - SHADOW AI: "98% of orgs have unsanctioned AI usage. 78% of employees BYOAI." (Microsoft/Varonis)
+    - "Only 12% of enterprises have full visibility into AI tool usage." (Aona AI 2026)
+    - "But here's the good news: 89% drop in unauthorized usage when you provide an approved alternative." (Healthcare Brew)
+    - PUNCHLINE: "The productivity gains are real. The governance gap is also real. That's why you need the 3 layers."
   </aside>
 </section>
 
@@ -1220,11 +1252,16 @@ flowchart LR
     <p style="font-size: 0.8em; color: #aaa; margin-top: 6px">The gateway + skills + scoped tools mean even "Accept All" stays safe.</p>
   </div>
   <aside class="notes">
-    This is the core tension the audience feels every day.
-    Karpathy represents the developer desire: just let me build fast.
-    Willison represents the engineering discipline: production code needs review.
-    Our 3-layer approach resolves this: you CAN vibe code because the infrastructure enforces safety.
-    Even if a developer "Accept All"s, the gateway blocks sensitive data, MCP tools are scoped, and skills encode standards.
+    TALKING POINTS:
+    - "This is the core tension everyone in this room feels."
+    - "Karpathy coined 'vibe coding' — Feb 2025. Accept All, don't read diffs. Fine for weekend projects."
+    - "Willison's counter: 'If an LLM wrote it and you reviewed it, that's not vibe coding — it's software development.'"
+    - INDUSTRY CONTEXT: "The 'vibe hangover' — 2025 was the year teams who replaced engineers with prompts hit walls: security vulns, architecture debt, unmaintainable code." (Keywords Studios)
+    - "60% of employees built software outside IT oversight last year." (BusinessWire)
+    - "Gartner: 40%+ of agentic AI projects will be canceled by end 2027 due to unclear governance."
+    - OUR ANSWER: "You CAN vibe code, because the infrastructure enforces safety."
+    - "Even if a developer Accept All's — gateway blocks sensitive data, MCP tools are scoped, skills encode standards."
+    - PUNCHLINE: "Govern the infra, let developers vibe."
   </aside>
 </section>
 
@@ -1250,9 +1287,14 @@ flowchart LR
     The biggest productivity gain isn't in writing code faster — it's in <strong style="color: var(--accent)">everything before the code</strong>.
   </p>
   <aside class="notes">
-    Most developer time isn't writing code — it's reading logs, researching APIs, talking to stakeholders, understanding what to build.
-    Our 3-layer stack accelerates all of it: gateway for safe access, MCP for real system queries, skills for codified team knowledge.
-    This is what "empowering vibe coding" really means — not just faster typing, but faster everything.
+    TALKING POINTS:
+    - "Most developer time isn't writing code — it's the 60% before it: reading logs, researching APIs, talking to stakeholders."
+    - "IBM reports 60% reduction in development time for enterprise apps using AI-assisted workflows."
+    - "But the gains aren't evenly distributed: boilerplate/scaffolding sees 50-60% improvement, integration code 20-30%, architecture/complex debugging sees almost no improvement." (Kalvium Labs)
+    - "AI tools are accelerators, not replacements. The 'expert imperative' — engineers become orchestrators." (Keywords Studios 2026)
+    - "Anthropic's 2026 Agentic Coding Trends Report: 'Everyone becomes more full-stack' — non-engineers creating automations."
+    - TIE TO BOWTIE: "Our 3-layer stack accelerates the 80% that isn't typing code."
+    - PUNCHLINE: "The biggest productivity gain isn't writing code faster — it's everything before the code."
   </aside>
 </section>
 
@@ -1281,10 +1323,16 @@ flowchart LR
     And we're not alone — <strong style="color: #ccc">Stripe, Sentry, Linear</strong> all ship official MCP servers as building blocks
   </p>
   <aside class="notes">
-    Phase 1: Three engineers built the first skills and MCP servers. Proved the pattern.
-    Phase 2: Standardized across engineering. Every repo got a CLAUDE.md.
-    Phase 3: Expanded beyond engineering. CS, Product, Underwriting all writing skills.
-    Today: 10 MCP servers, 50+ people, new hires get Staff+ quality guidance on day one.
+    TALKING POINTS:
+    - "Phase 1: Three engineers. Built first skills and MCP servers. Proved the pattern worked."
+    - "Phase 2: Standardized across engineering. Every repo got a CLAUDE.md."
+    - "Phase 3: The real unlock — expanded beyond engineering. CS, Product, Underwriting all writing skills."
+    - ANTHROPIC REPORT: "Trend 5 — 'Agentic coding expands to new surfaces and users.' Non-technical people creating automations. We saw this at Bowtie."
+    - "One Augment Code customer finished a project estimated at 4-8 months in just 2 weeks." (Anthropic 2026 Trends)
+    - "Fountain, a workforce management platform, achieved 50% productivity gains."
+    - INDUSTRY: "Gartner projects 40% of enterprise apps will embed AI agents by end of 2026, up from <5% in 2025."
+    - TIE BACK: "We're not alone — Stripe, Sentry, Linear all ship official MCP servers."
+    - "Today: 10 MCP servers, 50+ people, new hires get Staff+ quality guidance on day one."
   </aside>
 </section>
 
@@ -1307,8 +1355,15 @@ flowchart LR
     <strong style="color: var(--accent)">Together, they make vibe coding safe enough for production.</strong>
   </p>
   <aside class="notes">
-    The three layers form a foundation. Gateway controls what models get called. MCP controls what tools agents can use. Skills control how agents behave.
-    Each layer depends on the one below it. And together, they make it safe for any developer — from day-one new hire to staff engineer — to vibe code on production codebases.
+    TALKING POINTS:
+    - "Gateway controls WHAT models get called. MCP controls WHICH tools agents use. Skills control HOW agents behave."
+    - "Each layer depends on the one below it."
+    - ZERO TRUST PARALLEL: "Cloud Security Alliance published the Agentic Trust Framework, Feb 2026 — Zero Trust for AI agents."
+    - "5 questions every agent must answer: Who are you? What can you do? What data are you touching? What did you do? What if you go rogue?"
+    - "Maps directly: L1 = observability, L2 = authorization/identity, L3 = behavioral governance."
+    - "67% of enterprise AI deployments have zero runtime access controls." (SupraWall 2026)
+    - "80% of Fortune 500 use AI agents but only 47% are actively monitored or secured." (AlphaCorp)
+    - PUNCHLINE: "Together, these 3 layers make vibe coding safe enough for production."
   </aside>
 </section>
 
@@ -1338,11 +1393,16 @@ flowchart LR
     The pattern: <strong style="color: var(--accent)">agents write, humans review.</strong> Sound familiar?
   </p>
   <aside class="notes">
-    Stripe's "Minions" — forked from Block's Goose agent framework, ~500 MCP tools, sandboxed on AWS EC2 devboxes. 30% week-over-week growth.
-    OpenAI's Harness Engineering team: the most extreme documented case. Codex agents run 6+ hours autonomously per task. Agent-to-agent code review eliminates human bottleneck.
-    GitHub: 12,000+ orgs now run Copilot code review on every PR automatically. WEX saw ~30% more code shipped after making it default.
-    MSR 2026 Mining Challenge dataset: 932K agent PRs across 116K repos. Codex has 83% acceptance rate, Claude 66%.
-    The key: all of these have human review as the safety net. That's our model too — layers 1-3 provide the governance, humans stay in the loop.
+    TALKING POINTS:
+    - STRIPE: "Minions — forked from Block's Goose, ~500 MCP tools, sandboxed on AWS EC2. 30% week-over-week growth. Two-round CI limit — if agent can't fix in 2 tries, humans take over."
+    - "A company processing $1 TRILLION in payments trusts autonomous agents to write production code."
+    - OPENAI: "Most extreme documented case. Codex agents run 6+ hours per task. Agent-to-agent code review — no human bottleneck."
+    - GITHUB: "12,000+ orgs run Copilot code review on every PR. WEX: ~30% more code shipped after making it default."
+    - "71% of Copilot reviews surface actionable feedback. In the other 29%, it says nothing — silence is better than noise."
+    - MSR 2026: "932K agent PRs, 116K repos. Codex: 83% acceptance rate. Claude: 66%. Copilot: 45%."
+    - "55% of agent PRs merged without any revision. Agent PRs now 10% of all GitHub commits."
+    - CHURN WARNING: "But agent-generated code shows higher churn over time — maintenance still needs humans."
+    - PUNCHLINE: "The pattern is clear: agents write, humans review. That's exactly our model — layers 1-3 provide the governance."
   </aside>
 </section>
 
@@ -1399,11 +1459,21 @@ flowchart LR
     If you built layers 1–3 well, the autonomous agent is just a different caller — <strong style="color: var(--accent)">not a new problem to solve.</strong>
   </p>
   <aside class="notes">
-    PagerDuty Spring 2026: their SRE Agent is now a "virtual responder" that sits on on-call schedules alongside human engineers. Not assisting — literally replacing a rotation slot.
-    D3 Security: enterprises generate 100K+ SIEM alerts/day, average SOC has 5-10 analysts, 67% of alerts go uninvestigated. AI triage: 100% investigated, MTTR drops from 4-24 hours to under 20 minutes, analyst Tier-1 triage time drops from 60-70% to 5-10% of their shift.
-    NeuBird AI (funded $19.3M): autonomous ops agents save 200+ eng hours/month. Resolve incidents in minutes instead of hours.
-    Google's detection director: 1M security tickets/year, 99% of triage automated — built on 15 years of detection-as-code infrastructure.
-    We're exploring open-source agent runtimes (like OpenClaw — 350K+ GitHub stars, MIT licensed) that can run 24/7 on our infrastructure, connected to the same gateway, MCP tools, and skills. Same governance, no human at the keyboard.
+    TALKING POINTS:
+    - PAGERDUTY: "Spring 2026 — SRE Agent is now a 'virtual responder' sitting on on-call schedules alongside humans. Not assisting — literally replacing a rotation slot."
+    - D3 SECURITY: "Enterprises generate 100K+ SIEM alerts/day. Average SOC: 5-10 analysts. 67% of alerts go uninvestigated. AI triage: 100% investigated, MTTR 4-24hrs → under 20min."
+    - NEUBIRD: "$19.3M funded. Autonomous ops agents save 200+ eng hours/month. Incidents: hours → minutes."
+    - GOOGLE: "Detection director: 1M security tickets/year, 99% automated. But built on 15 years of detection-as-code infra."
+    - MICROSOFT COPILOT STUDY: "30% reduction in mean time to resolution for security incidents." (arxiv)
+    - "51% of companies already deployed AI agents for ops; 86% expect to by 2027." (PagerDuty)
+    - "78% of developers spend 30%+ of their time on manual toil." (Harness)
+    - OPENCLAW IN THE WILD: "350K+ GitHub stars, MIT license. Context Studios runs it 24/7 on a Mac Mini with 134 MCP tools."
+    - "E-commerce retailer: 60-70% of support resolved by agent, CSAT 3.2→4.6, $2.1M annualized savings."
+    - "DevOps team: agent 'Reef' handles 70% of overnight K8s incidents before any engineer is paged."
+    - BUT: "42,900 exposed OpenClaw control panels found by security researchers. 9+ CVEs in 2 months. CVSS 8.8 RCE."
+    - "Academic paper (Apr 7): poisoning any single dimension → attack success rate from 24.6% to 64-74%."
+    - TIE BACK: "This is exactly why you don't run these raw. You run them BEHIND your gateway, your OAuth, your skills."
+    - PUNCHLINE: "If you built layers 1-3 well, the autonomous agent is just a different caller — not a new problem to solve."
   </aside>
 </section>
 
