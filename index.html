@@ -1534,6 +1534,16 @@ flowchart LR
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/search/search.js?v=5"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js?v=5"></script>
 <script>
+  // Format speaker notes: convert newlines to <br> for readable line breaks in presenter view
+  document.querySelectorAll('aside.notes').forEach(function(el) {
+    var lines = el.textContent.trim().split('\n');
+    el.textContent = '';
+    lines.forEach(function(line, i) {
+      el.appendChild(document.createTextNode(line));
+      if (i < lines.length - 1) el.appendChild(document.createElement('br'));
+    });
+  });
+
   Reveal.initialize({
     hash: true,
     plugins: [RevealHighlight, RevealNotes, RevealSearch],
